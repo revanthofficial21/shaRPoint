@@ -59,11 +59,19 @@ export function LandingPage() {
           </Link>
 
           <nav className="sp-nav">
+            {/*
+              * Every link here has to lead somewhere.
+              *
+              * "For Students", "For Teachers", "Features" and "About" used to be
+              * anchors into sections below the hero. Those sections were removed,
+              * so four of the five links scrolled to nothing — a dead control is
+              * worse than no control. The two role links now go to the real sign-up
+              * page (where you pick your role); the two with no destination are
+              * gone rather than left pointing at a void.
+              */}
             <a href="#home">Home</a>
-            <a href="#students">For Students</a>
-            <a href="#teachers">For Teachers</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
+            <Link to="/sign-up">For Students</Link>
+            <Link to="/sign-up">For Teachers</Link>
           </nav>
 
           <div className="sp-header-actions">
