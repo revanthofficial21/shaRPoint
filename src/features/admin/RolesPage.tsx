@@ -1,5 +1,6 @@
 import { Check, Minus, ShieldCheck } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
+import { ErrorState } from '@/components/common/ErrorState'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -61,6 +62,21 @@ export function RolesPage() {
 
       {directory.isLoading && <Skeleton className="h-32 w-full" />}
 
+      {/*
+        * Without this, a failed request fell through to the counts below, where
+        * `(directory.data ?? [])` produced a count of 0 for every role. That is a
+        * failure rendered as a fact: an administrator would read "0 owners" and
+        * believe it.
+        */}
+      {directory.isError && (
+        <ErrorState
+          title="Could not load the role counts"
+          description="The user directory did not respond, so any figure shown here would be misleading rather than measured."
+          onRetry={() => void directory.refetch()}
+        />
+      )}
+
+      {directory.data && (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {counts.map((entry) => (
           <Card key={entry.role}>
@@ -78,6 +94,7 @@ export function RolesPage() {
           </Card>
         ))}
       </div>
+      )}
 
       <Card>
         <CardHeader>
