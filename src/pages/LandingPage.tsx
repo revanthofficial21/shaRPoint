@@ -110,15 +110,26 @@ export function LandingPage() {
               </Button>
             </div>
 
-            <div className="sp-stats" aria-busy={publicStats.isLoading}>
-              {stats.map(({ value, label, icon: Icon, color }) => (
-                <div className="sp-stat" key={label}>
-                  <span className={`sp-stat-icon ${color}`}><Icon size={19} /></span>
-                  {value !== null && <strong>{value}</strong>}
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
+            {/*
+              * Rendered only when the counts actually arrive.
+              *
+              * If public_platform_stats() is unavailable — an unmigrated project,
+              * or a paused one — the tiles fall back to four bare labels, which
+              * reads as a broken page rather than an intentional one. Omitting the
+              * strip leaves the hero ending cleanly at the buttons, and the figures
+              * simply appear once the database answers.
+              */}
+            {publicStats.data && (
+              <div className="sp-stats">
+                {stats.map(({ value, label, icon: Icon, color }) => (
+                  <div className="sp-stat" key={label}>
+                    <span className={`sp-stat-icon ${color}`}><Icon size={19} /></span>
+                    {value !== null && <strong>{value}</strong>}
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="sp-hero-visual">
