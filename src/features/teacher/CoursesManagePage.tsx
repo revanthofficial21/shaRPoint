@@ -98,7 +98,7 @@ export function CoursesManagePage() {
 
       {courses.isError && <ErrorState onRetry={() => courses.refetch()} />}
 
-      {!courses.isLoading && (courses.data ?? []).length === 0 && (
+      {!courses.isLoading && !courses.isError && (courses.data ?? []).length === 0 && (
         <EmptyState
           icon={BookOpen}
           title="No courses assigned yet"

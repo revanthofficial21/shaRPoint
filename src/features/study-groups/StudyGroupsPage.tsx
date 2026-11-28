@@ -86,7 +86,7 @@ export function StudyGroupsPage() {
 
       {groups.isError && <ErrorState onRetry={() => groups.refetch()} />}
 
-      {!groups.isLoading && (groups.data ?? []).length === 0 && (
+      {!groups.isLoading && !groups.isError && (groups.data ?? []).length === 0 && (
         <EmptyState
           icon={Users}
           title="No study groups found"

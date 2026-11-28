@@ -72,7 +72,7 @@ export function LeaderboardPage() {
       {board.isLoading && <Skeleton className="h-64 w-full" />}
       {board.isError && <ErrorState onRetry={() => board.refetch()} />}
 
-      {!board.isLoading && (board.data ?? []).length === 0 && (
+      {!board.isLoading && !board.isError && (board.data ?? []).length === 0 && (
         <EmptyState
           icon={Trophy}
           title="No rankings yet"

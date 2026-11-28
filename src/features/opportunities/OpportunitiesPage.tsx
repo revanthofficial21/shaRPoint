@@ -180,7 +180,7 @@ export function OpportunitiesPage() {
 
       {opportunities.isError && <ErrorState onRetry={() => opportunities.refetch()} />}
 
-      {!opportunities.isLoading && (opportunities.data ?? []).length === 0 && (
+      {!opportunities.isLoading && !opportunities.isError && (opportunities.data ?? []).length === 0 && (
         <EmptyState
           icon={Briefcase}
           title="No opportunities match your filters"
@@ -213,7 +213,7 @@ export function OpportunitiesPage() {
                   <button
                     aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
                     onClick={() =>
-                      toggleBookmark.mutate({ opportunityId: opportunity.id, bookmarked })
+                      toggleBookmark.mutate({ opportunityId: opportunity.id, bookmarked }, { onError: (e) => toast.error(toUserMessage(e)) })
                     }
                   >
                     <Bookmark
@@ -253,7 +253,7 @@ export function OpportunitiesPage() {
                         setStatus.mutate({
                           opportunityId: opportunity.id,
                           status: e.target.value as ApplicationStatus,
-                        })
+                        }, { onError: (e) => toast.error(toUserMessage(e)) })
                       }
                     >
                       {(Object.keys(STATUS_LABEL) as ApplicationStatus[]).map((s) => (

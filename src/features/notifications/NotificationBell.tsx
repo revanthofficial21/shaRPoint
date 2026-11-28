@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 import { Bell, CheckCheck, Inbox } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { supabase } from '@/integrations/supabase/client'
 import { useAuth } from '@/features/auth/auth-context'
-import { relativeTime } from '@/lib/utils'
+import { relativeTime, toUserMessage } from '@/lib/utils'
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -51,7 +52,7 @@ export function NotificationBell() {
   const count = unread.data ?? 0
 
   function open(notificationId: string, link: string | null) {
-    markRead.mutate(notificationId)
+    markRead.mutate(notificationId, { onError: (e) => toast.error(toUserMessage(e)) })
     if (link) navigate(link)
   }
 
@@ -74,7 +75,7 @@ export function NotificationBell() {
           {count > 0 && (
             <button
               className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-              onClick={() => markAll.mutate()}
+              onClick={() => markAll.mutate(undefined, { onError: (e) => toast.error(toUserMessage(e)) })}
             >
               <CheckCheck className="h-3 w-3" /> Mark all read
             </button>
@@ -87,7 +88,7 @@ export function NotificationBell() {
             <p className="px-3 py-6 text-center text-xs text-muted-foreground">Loading…</p>
           )}
 
-          {!notifications.isLoading && (notifications.data ?? []).length === 0 && (
+          {!notifications.isLoading && !notifications.isError && (notifications.data ?? []).length === 0 && (
             <div className="flex flex-col items-center gap-2 px-3 py-8 text-center">
               <Inbox className="h-5 w-5 text-muted-foreground" />
               <p className="text-xs text-muted-foreground">You're all caught up.</p>

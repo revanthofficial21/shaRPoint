@@ -168,7 +168,7 @@ export function ProfilePage() {
           <CardTitle className="text-base">Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit((v) => save.mutate(v))} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit((v) => save.mutate(v, { onError: (e) => toast.error(toUserMessage(e)) }))} className="space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="full_name">Full name</Label>
               <Input id="full_name" {...register('full_name')} />

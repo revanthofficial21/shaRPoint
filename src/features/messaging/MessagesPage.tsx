@@ -88,7 +88,7 @@ export function MessagesPage() {
 
   // ── mark the open thread as read ──────────────────────────────────────────
   useEffect(() => {
-    if (activeId) markRead.mutate(activeId)
+    if (activeId) markRead.mutate(activeId, { onError: (e) => toast.error(toUserMessage(e)) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId])
 
@@ -162,7 +162,7 @@ export function MessagesPage() {
       {conversations.isLoading && <Skeleton className="h-[60vh] w-full" />}
       {conversations.isError && <ErrorState onRetry={() => conversations.refetch()} />}
 
-      {!conversations.isLoading && (conversations.data ?? []).length === 0 && (
+      {!conversations.isLoading && !conversations.isError && (conversations.data ?? []).length === 0 && (
         <EmptyState
           icon={MessagesSquare}
           title="No conversations yet"

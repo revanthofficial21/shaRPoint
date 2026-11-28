@@ -391,7 +391,7 @@ export function StudentHomePage() {
           <CardContent className="space-y-3">
             {notifications.isLoading && <Skeleton className="h-20 w-full" />}
 
-            {!notifications.isLoading && (notifications.data ?? []).length === 0 && (
+            {!notifications.isLoading && !notifications.isError && (notifications.data ?? []).length === 0 && (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 Nothing yet — your activity will show up here.
               </p>

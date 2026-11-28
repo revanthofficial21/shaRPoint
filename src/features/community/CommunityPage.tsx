@@ -179,7 +179,7 @@ export function CommunityPage() {
             <p className="text-xs text-muted-foreground">{content.length}/5000</p>
             <Button
               disabled={createPost.isPending || content.trim().length === 0}
-              onClick={() => createPost.mutate()}
+              onClick={() => createPost.mutate(undefined, { onError: (e) => toast.error(toUserMessage(e)) })}
             >
               {createPost.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -251,7 +251,7 @@ export function CommunityPage() {
                   <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
                     <button
                       className="flex items-center gap-1.5 hover:text-foreground"
-                      onClick={() => toggleLike.mutate({ postId: post.id, liked })}
+                      onClick={() => toggleLike.mutate({ postId: post.id, liked }, { onError: (e) => toast.error(toUserMessage(e)) })}
                     >
                       <Heart
                         className={liked ? 'h-4 w-4 fill-destructive text-destructive' : 'h-4 w-4'}
@@ -282,7 +282,7 @@ export function CommunityPage() {
                       {canDelete && (
                         <button
                           className="flex items-center gap-1.5 hover:text-destructive"
-                          onClick={() => deletePost.mutate(post.id)}
+                          onClick={() => deletePost.mutate(post.id, { onError: (e) => toast.error(toUserMessage(e)) })}
                           aria-label="Delete post"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -315,7 +315,7 @@ export function CommunityPage() {
                     <Button
                       size="sm"
                       disabled={addComment.isPending || commentDraft.trim().length === 0}
-                      onClick={() => addComment.mutate(post.id)}
+                      onClick={() => addComment.mutate(post.id, { onError: (e) => toast.error(toUserMessage(e)) })}
                     >
                       Send
                     </Button>

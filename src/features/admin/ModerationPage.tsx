@@ -62,7 +62,7 @@ export function ModerationPage() {
           {reports.isLoading && <Skeleton className="h-40 w-full" />}
           {reports.isError && <ErrorState onRetry={() => reports.refetch()} />}
 
-          {!reports.isLoading && (reports.data ?? []).length === 0 && (
+          {!reports.isLoading && !reports.isError && (reports.data ?? []).length === 0 && (
             <EmptyState
               icon={Flag}
               title={`No ${status === 'all' ? '' : status} reports`}
@@ -138,7 +138,7 @@ export function ModerationPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           {hidden.isLoading && <Skeleton className="h-24 w-full" />}
-          {!hidden.isLoading && (hidden.data ?? []).length === 0 && (
+          {!hidden.isLoading && !hidden.isError && (hidden.data ?? []).length === 0 && (
             <p className="py-6 text-center text-sm text-muted-foreground">
               Nothing is currently hidden.
             </p>

@@ -124,7 +124,7 @@ export function SubmissionsPage() {
 
       {submissions.isError && <ErrorState onRetry={() => submissions.refetch()} />}
 
-      {!submissions.isLoading && (submissions.data ?? []).length === 0 && (
+      {!submissions.isLoading && !submissions.isError && (submissions.data ?? []).length === 0 && (
         <EmptyState
           icon={FileText}
           title="No submissions yet"

@@ -94,7 +94,7 @@ export function DepartmentsPage() {
       {departments.isLoading && <Skeleton className="h-56 w-full" />}
       {departments.isError && <ErrorState onRetry={() => departments.refetch()} />}
 
-      {!departments.isLoading && (departments.data ?? []).length === 0 && (
+      {!departments.isLoading && !departments.isError && (departments.data ?? []).length === 0 && (
         <EmptyState
           icon={Building2}
           title="No departments yet"

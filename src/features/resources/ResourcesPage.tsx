@@ -79,6 +79,11 @@ export function ResourcesPage() {
         toast.error('This resource has no file or link attached')
         return
       }
+      /*
+       * Intentionally without an onError: this only increments a download counter.
+       * If it fails the user already has the file, and surfacing an error for a
+       * statistic would be noise on a successful action.
+       */
       countDownload.mutate(resource.id)
     } catch (error) {
       toast.error(toUserMessage(error))
@@ -191,7 +196,7 @@ export function ResourcesPage() {
 
       {resources.isError && <ErrorState onRetry={() => resources.refetch()} />}
 
-      {!resources.isLoading && (resources.data ?? []).length === 0 && (
+      {!resources.isLoading && !resources.isError && (resources.data ?? []).length === 0 && (
         <EmptyState
           icon={FolderOpen}
           title="No resources yet"
@@ -214,7 +219,7 @@ export function ResourcesPage() {
                   <CardTitle className="text-base leading-snug">{resource.title}</CardTitle>
                   <button
                     aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'}
-                    onClick={() => toggleBookmark.mutate({ resourceId: resource.id, bookmarked })}
+                    onClick={() => toggleBookmark.mutate({ resourceId: resource.id, bookmarked }, { onError: (e) => toast.error(toUserMessage(e)) })}
                   >
                     <Bookmark
                       className={

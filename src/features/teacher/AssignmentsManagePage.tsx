@@ -139,7 +139,7 @@ export function AssignmentsManagePage() {
 
       {assignments.isError && <ErrorState onRetry={() => assignments.refetch()} />}
 
-      {!assignments.isLoading && (assignments.data ?? []).length === 0 && (
+      {!assignments.isLoading && !assignments.isError && (assignments.data ?? []).length === 0 && (
         <EmptyState
           icon={ClipboardList}
           title="No assignments yet"

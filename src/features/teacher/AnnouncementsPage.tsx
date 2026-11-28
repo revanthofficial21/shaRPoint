@@ -87,7 +87,7 @@ export function AnnouncementsPage() {
 
       {announcements.isError && <ErrorState onRetry={() => announcements.refetch()} />}
 
-      {!announcements.isLoading && (announcements.data ?? []).length === 0 && (
+      {!announcements.isLoading && !announcements.isError && (announcements.data ?? []).length === 0 && (
         <EmptyState
           icon={Megaphone}
           title="No announcements yet"

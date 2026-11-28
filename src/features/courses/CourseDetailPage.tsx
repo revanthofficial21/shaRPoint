@@ -170,7 +170,7 @@ export function CourseDetailPage() {
 
         <TabsContent value="assignments" className="space-y-3">
           {assignments.isLoading && <Skeleton className="h-24 w-full" />}
-          {!assignments.isLoading && (assignments.data ?? []).length === 0 && (
+          {!assignments.isLoading && !assignments.isError && (assignments.data ?? []).length === 0 && (
             <EmptyState icon={ClipboardList} title="No assignments published yet" />
           )}
           {(assignments.data ?? []).map((assignment) => (
@@ -193,7 +193,7 @@ export function CourseDetailPage() {
 
         <TabsContent value="resources" className="space-y-3">
           {resources.isLoading && <Skeleton className="h-24 w-full" />}
-          {!resources.isLoading && (resources.data ?? []).length === 0 && (
+          {!resources.isLoading && !resources.isError && (resources.data ?? []).length === 0 && (
             <EmptyState icon={FolderOpen} title="No materials shared for this course" />
           )}
 
@@ -241,7 +241,7 @@ export function CourseDetailPage() {
 
         <TabsContent value="announcements" className="space-y-3">
           {announcements.isLoading && <Skeleton className="h-24 w-full" />}
-          {!announcements.isLoading && (announcements.data ?? []).length === 0 && (
+          {!announcements.isLoading && !announcements.isError && (announcements.data ?? []).length === 0 && (
             <EmptyState icon={Megaphone} title="No announcements" />
           )}
           {(announcements.data ?? []).map((item) => (
