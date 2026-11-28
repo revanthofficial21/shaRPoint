@@ -5,7 +5,7 @@ teachers and platform administrators**, built on React + TypeScript + Supabase.
 
 > **Status: complete.** Foundation, student experience, teacher experience, admin/owner
 > console, the advanced layer (realtime messaging, notifications, global search, AI
-> assistant), and the quality pass — 107 tests, an RLS verification suite, an
+> assistant), and the quality pass — 113 tests, an RLS verification suite, an
 > accessibility pass and full deployment docs.
 >
 > **Every route resolves to a real page.** There are no placeholder screens left —
@@ -29,12 +29,26 @@ proven.
 |---|---|---|
 | Migrations applied | `admin_user_directory`, `my_conversations`, the grade guard, 4 audit triggers and realtime membership all present | ✅ `1, 1, 4, 1` |
 | **Security model** | `supabase/tests/rls.sql` against the live database | ✅ **14 / 14 PASS** |
-| Application logic | `npm run test` — 107 tests | ✅ pass |
+| Application logic | `npm run test` — 113 tests | ✅ pass |
 | Types | `npm run typecheck` | ✅ clean |
 | Lint | `npm run lint` | ✅ 0 errors |
 | Production build | `npm run build` | ✅ succeeds |
 | Bundle boots | built output executed in a DOM | ✅ no console errors |
 | Hosting config | `src/test/deployment.test.ts` | ✅ SPA fallback present and ordered |
+
+### Known advisories
+
+`npm audit` reports one high-severity advisory: **GHSA-mrhx-c7xc-m3w5**, "Zod can
+exhaust memory while validating oversized constrained collections" (`zod <4.6.6`).
+
+**It is not reachable in this codebase.** The advisory requires validating a
+constrained *collection*, and every schema here validates strings and objects only —
+there is no `z.array()` anywhere. Validation is also client-side, so the worst case
+would be a visitor exhausting their own tab's memory.
+
+The fix is `zod@4`, a breaking major that would rewrite six form schemas, so it is
+deferred rather than rushed. Re-check this note if any schema starts validating an
+array.
 
 ### What the RLS suite proved
 
@@ -65,7 +79,7 @@ Each of these was actively attempted and refused by the database:
 ## Testing
 
 ```bash
-npm run test     # 107 tests, vitest + Testing Library
+npm run test     # 113 tests, vitest + Testing Library
 npm run verify   # typecheck → lint → test → build
 ```
 

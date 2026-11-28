@@ -40,6 +40,14 @@ files alter policies and add functions created by earlier ones.
 | 5 | `0005_phase4.sql` | Teacher course-edit policy, grading guard, analytics RPC |
 | 6 | `0006_phase5.sql` | Audit triggers, last-owner guard, admin RPCs |
 | 7 | `0007_phase6.sql` | Realtime, notification triggers, messaging RPCs |
+| 8 | `0008_public_stats.sql` | `public_platform_stats()` — the aggregate counts on the landing page |
+
+> **The landing page reads migration 8.** Without it the statistics strip simply does
+> not render (it is omitted rather than shown as zeros). The same happens if the
+> project is **paused** — Supabase pauses free-tier projects after about a week of
+> inactivity, and a paused project answers nothing. If the figures disappear, check
+> the project state first, then run
+> `select public.public_platform_stats();` to confirm the function is there.
 
 **Via the SQL editor:** open a new query, paste one file, Run, repeat in order.
 
