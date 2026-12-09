@@ -141,6 +141,7 @@ export function GlobalSearch() {
           <div className="flex items-center gap-2 border-b px-3">
             <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
             <Input
+              aria-label="Search courses, resources, opportunities and people"
               autoFocus
               value={term}
               onChange={(e) => setTerm(e.target.value)}

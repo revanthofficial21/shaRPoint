@@ -15,9 +15,24 @@ export function initials(name: string | null | undefined) {
     .join('')
 }
 
+/**
+ * Parses a timestamp, returning null when it cannot be read.
+ *
+ * A guard on `!value` alone is not enough: `new Date('nonsense')` is a real Date
+ * object holding NaN, so it sails past the falsy check and `toLocaleDateString`
+ * then prints "Invalid Date" into the interface. Every helper below goes through
+ * here so a malformed value degrades to the same placeholder as a missing one.
+ */
+function toDate(value: string | Date | null | undefined): Date | null {
+  if (!value) return null
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
 export function formatDate(value: string | Date | null | undefined) {
-  if (!value) return '—'
-  return new Date(value).toLocaleDateString(undefined, {
+  const date = toDate(value)
+  if (!date) return '—'
+  return date.toLocaleDateString(undefined, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -25,8 +40,9 @@ export function formatDate(value: string | Date | null | undefined) {
 }
 
 export function formatDateTime(value: string | Date | null | undefined) {
-  if (!value) return '—'
-  return new Date(value).toLocaleString(undefined, {
+  const date = toDate(value)
+  if (!date) return '—'
+  return date.toLocaleString(undefined, {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
@@ -35,8 +51,9 @@ export function formatDateTime(value: string | Date | null | undefined) {
 }
 
 export function relativeTime(value: string | Date | null | undefined) {
-  if (!value) return ''
-  const diff = Date.now() - new Date(value).getTime()
+  const date = toDate(value)
+  if (!date) return ''
+  const diff = Date.now() - date.getTime()
   const minutes = Math.round(diff / 60000)
   if (minutes < 1) return 'just now'
   if (minutes < 60) return `${minutes}m ago`

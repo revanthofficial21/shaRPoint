@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cn, formatDate, initials, relativeTime, toUserMessage } from './utils'
+import { cn, formatDate, formatDateTime, initials, relativeTime, toUserMessage } from './utils'
 
 describe('cn', () => {
   it('joins class names and lets later Tailwind classes win', () => {
@@ -104,5 +104,33 @@ describe('toUserMessage', () => {
 
   it('accepts non-Error values', () => {
     expect(toUserMessage('plain string')).toBe('plain string')
+  })
+})
+
+/*
+ * A malformed timestamp is not the same as a missing one, but both must degrade
+ * the same way. `new Date('nonsense')` is a Date object holding NaN, so a falsy
+ * guard alone let "Invalid Date" reach the interface.
+ */
+describe('date helpers with unparseable input', () => {
+  it('formatDate degrades to the placeholder', () => {
+    expect(formatDate('not-a-date')).toBe('—')
+    expect(formatDate('')).toBe('—')
+    expect(formatDate(null)).toBe('—')
+  })
+
+  it('formatDateTime degrades to the placeholder', () => {
+    expect(formatDateTime('not-a-date')).toBe('—')
+    expect(formatDateTime(undefined)).toBe('—')
+  })
+
+  it('relativeTime degrades to empty rather than NaN', () => {
+    expect(relativeTime('not-a-date')).toBe('')
+    expect(relativeTime(null)).toBe('')
+  })
+
+  it('still formats a real timestamp', () => {
+    expect(formatDate('2026-03-04T10:00:00Z')).toMatch(/2026/)
+    expect(relativeTime(new Date(Date.now() - 5000))).toBe('just now')
   })
 })

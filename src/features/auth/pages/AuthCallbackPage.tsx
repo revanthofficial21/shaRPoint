@@ -32,7 +32,13 @@ export function AuthCallbackPage() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  if (error && !user) {
+  /*
+   * `!loading` matters: the timer starts when the page mounts, so on a slow
+   * connection it can expire while the session is still being established. The
+   * old guard fired anyway and told a user with a perfectly good link that it
+   * had failed.
+   */
+  if (error && !loading && !user) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
         <div className="max-w-sm space-y-4 text-center">

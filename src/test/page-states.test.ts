@@ -71,4 +71,28 @@ describe('page error handling', () => {
     expect(src).not.toContain('value ?? 0')
     expect(src).toContain("value === undefined ? '—' : value")
   })
+
+  it('every text input has an accessible name', () => {
+    // A placeholder is not a label: it disappears on input and is not reliably
+    // announced, so a field whose only name is its placeholder is unlabelled.
+    const unlabelled: string[] = []
+
+    for (const file of fs.readdirSync(path.join(root, 'src', 'features'), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((d) =>
+        fs
+          .readdirSync(path.join(root, 'src', 'features', d.name), { withFileTypes: true })
+          .filter((e) => e.isFile() && /Page\.tsx$/.test(e.name))
+          .map((e) => path.join(root, 'src', 'features', d.name, e.name)),
+      )) {
+      const src = fs.readFileSync(file, 'utf8')
+      for (const match of src.matchAll(/<Input\b[\s\S]*?\n\s*\/>/g)) {
+        const block = match[0]
+        if (/aria-label|id=/.test(block)) continue
+        unlabelled.push(`${path.relative(root, file)}:${src.slice(0, match.index).split('\n').length}`)
+      }
+    }
+
+    expect(unlabelled).toEqual([])
+  })
 })
