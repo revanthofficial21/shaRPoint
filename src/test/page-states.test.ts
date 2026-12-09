@@ -60,4 +60,15 @@ describe('page error handling', () => {
     expect(src).toContain('directory.isError')
     expect(src).toContain('{directory.data && (')
   })
+
+  it('StatCard never renders an unknown figure as zero', () => {
+    const src = fs.readFileSync(
+      path.join(root, 'src', 'components', 'common', 'StatCard.tsx'),
+      'utf8',
+    )
+
+    // `value ?? 0` states "none" when the truth is "we could not count".
+    expect(src).not.toContain('value ?? 0')
+    expect(src).toContain("value === undefined ? '—' : value")
+  })
 })

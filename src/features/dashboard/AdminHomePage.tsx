@@ -140,19 +140,21 @@ export function AdminHomePage() {
         }.`}
         action={{ label: 'Open analytics', to: '/admin/analytics' }}
         illustration={ShieldCheck}
+        meta={
+          <>
+          {data && data.openReports > 0 && (
+          <Badge variant="warning" className="gap-1">
+          <Flag className="h-3 w-3" aria-hidden="true" />
+          {data.openReports} open report{data.openReports === 1 ? '' : 's'}
+          </Badge>
+          )}
+          <Badge variant={capabilities.isOwner ? 'default' : 'muted'}>
+          {capabilities.isOwner ? 'Owner' : 'Administrator'}
+          </Badge>
+          </>
+        }
       />
 
-      <div className="flex items-center gap-2">
-            {data && data.openReports > 0 && (
-              <Badge variant="warning" className="gap-1">
-                <Flag className="h-3 w-3" aria-hidden="true" />
-                {data.openReports} open report{data.openReports === 1 ? '' : 's'}
-              </Badge>
-            )}
-            <Badge variant={capabilities.isOwner ? 'default' : 'muted'}>
-              {capabilities.isOwner ? 'Owner' : 'Administrator'}
-            </Badge>
-      </div>
 
       {stats.isError && <ErrorState description="We could not load the platform overview." onRetry={() => stats.refetch()} />}
 

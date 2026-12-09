@@ -44,7 +44,9 @@ export function LeaderboardPage() {
           ) : (
             <>
               <div>
-                <p className="text-2xl font-semibold">{mine.data?.points ?? 0}</p>
+                <p className="text-2xl font-semibold">
+                  {mine.data ? mine.data.points : '—'}
+                </p>
                 <p className="text-xs text-muted-foreground">points</p>
               </div>
               <div>

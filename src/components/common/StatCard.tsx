@@ -56,7 +56,15 @@ export function StatCard({
           {isLoading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
-            <p className="text-2xl font-bold tabular-nums tracking-tight">{value ?? 0}</p>
+            /*
+             * `undefined` means the figure is unknown — the query failed or has
+             * not run. Rendering 0 there states something false: "you have no
+             * courses" is a different claim from "we could not count them".
+             * A genuine zero is passed as 0 and still renders as 0.
+             */
+            <p className="text-2xl font-bold tabular-nums tracking-tight">
+              {value === undefined ? '—' : value}
+            </p>
           )}
           {hint && <p className="truncate text-xs text-muted-foreground">{hint}</p>}
         </div>

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowRight, GraduationCap } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -16,12 +17,15 @@ export function WelcomeBanner({
   subtitle,
   action,
   illustration: Illustration = GraduationCap,
+  meta,
   className,
 }: {
   title: string
   subtitle: string
   action?: { label: string; to: string }
   illustration?: LucideIcon
+  /** Status badges, rendered inside the band rather than orphaned below it. */
+  meta?: ReactNode
   className?: string
 }) {
   return (
@@ -40,6 +44,8 @@ export function WelcomeBanner({
         aria-hidden="true"
         className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 rotate-[-8deg] text-white/20 sm:h-48 sm:w-48"
       />
+
+      {meta && <div className="relative z-10 mb-3 flex flex-wrap items-center gap-2">{meta}</div>}
 
       <div className="relative z-10 max-w-lg space-y-1.5">
         <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
