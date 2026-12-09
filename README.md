@@ -20,6 +20,20 @@ teachers and platform administrators**, built on React + TypeScript + Supabase.
 
 ---
 
+### Previewing the signed-in shell
+
+The authenticated pages need a session, so they cannot be screenshotted from a
+plain build. `preview.html` renders the real `AppShell` and the three dashboards
+with a fake session and a seeded query cache:
+
+```bash
+PREVIEW=1 npm run build && npx vite preview
+# then open /preview.html?as=student | teacher | admin
+```
+
+It is opt-in, so a normal `npm run build` does not emit it and it never reaches
+production.
+
 ## Verification
 
 What has actually been checked, and how. Anything not on this list is reviewed, not

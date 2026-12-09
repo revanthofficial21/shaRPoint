@@ -8,7 +8,6 @@ import {
   ClipboardList,
   FileUp,
   MessageSquare,
-  Quote,
   Sparkles,
   Trophy,
   Users,
@@ -21,6 +20,7 @@ import { useJoinGroup, useMyGroups, useStudyGroups } from '@/features/study-grou
 import { useNotifications } from '@/features/notifications/hooks'
 import { useLeaderboard } from '@/features/leaderboard/hooks'
 import { StatCard } from '@/components/common/StatCard'
+import { WelcomeBanner } from '@/components/common/WelcomeBanner'
 import { ProgressRing } from '@/components/common/ProgressRing'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -153,25 +153,12 @@ export function StudentHomePage() {
 
   return (
     <div className="space-y-6">
-      {/* ── greeting ─────────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {greetingFor(now.getHours())}
-            {profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''} 👋
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Keep learning, keep collaborating, keep growing.
-          </p>
-        </div>
-
-        <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-card/70 p-3 backdrop-blur">
-          <Quote className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <p className="max-w-[15rem] text-xs italic text-muted-foreground">
-            Small steps today create a brighter tomorrow.
-          </p>
-        </div>
-      </div>
+      {/* ── welcome band ─────────────────────────────────────────────────── */}
+      <WelcomeBanner
+        title={`${greetingFor(now.getHours())}${profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}!`}
+        subtitle="Keep learning, keep collaborating, keep growing."
+        action={{ label: 'Explore courses', to: '/app/courses' }}
+      />
 
       {/* ── statistics ───────────────────────────────────────────────────── */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

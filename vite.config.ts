@@ -52,6 +52,15 @@ export default defineConfig(() => {
 
   return {
     plugins: [react()],
+    /*
+     * The preview entry is opt-in: `PREVIEW=1 npm run build` emits
+     * preview.html, a harness that renders the authenticated shell with a fake
+     * session so dashboard layout can be screenshotted without a database.
+     * It is NOT part of a normal build, so it never ships.
+     */
+    ...(process.env.PREVIEW === '1'
+      ? { build: { rollupOptions: { input: { main: 'index.html', preview: 'preview.html' } } } }
+      : {}),
     resolve: {
       alias: [{ find: '@', replacement: srcDir }],
     },

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { ChevronLeft, LogOut, Menu, Settings, User as UserIcon } from 'lucide-react'
+import { ChevronLeft, GraduationCap, LogOut, Menu, Settings, User as UserIcon } from 'lucide-react'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { ROLE_LABEL } from '@/lib/permissions'
@@ -62,10 +62,12 @@ export function AppShell() {
       >
         <div className="flex h-16 shrink-0 items-center gap-2 border-b border-border/60 px-4">
           <Link to="/" className="flex items-center gap-2 overflow-hidden">
-            <span className="bg-brand-gradient shadow-brand grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-bold text-primary-foreground">
-              S
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+              <GraduationCap className="h-5 w-5" aria-hidden="true" />
             </span>
-            {!collapsed && <span className="truncate font-semibold tracking-tight">SHARPOINT</span>}
+            {!collapsed && (
+              <span className="truncate text-[15px] font-bold tracking-tight">SHARPOINT</span>
+            )}
           </Link>
         </div>
 
@@ -81,7 +83,7 @@ export function AppShell() {
                 cn(
                   'relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-brand-gradient text-primary-foreground shadow-brand'
+                    ? 'bg-accent font-semibold text-primary'
                     : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground',
                 )
               }
@@ -102,6 +104,18 @@ export function AppShell() {
               ))}
             </div>
           )}
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className={cn(
+              'mb-2 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10',
+              collapsed && 'justify-center',
+            )}
+            aria-label="Log out"
+          >
+            <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {!collapsed && <span>Logout</span>}
+          </button>
           <Button
             variant="ghost"
             size="sm"
@@ -134,7 +148,7 @@ export function AppShell() {
           collapsed ? 'lg:pl-[68px]' : 'lg:pl-64',
         )}
       >
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border/60 bg-background/70 px-4 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border/60 bg-card px-4">
           <Button
             variant="ghost"
             size="icon"

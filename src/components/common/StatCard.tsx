@@ -41,19 +41,7 @@ export function StatCard({
 }) {
   return (
     <Card className="overflow-hidden transition-colors hover:border-primary/40">
-      <CardContent className="flex items-start justify-between gap-3 pt-6">
-        <div className="min-w-0 space-y-1">
-          <p className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {label}
-          </p>
-          {isLoading ? (
-            <Skeleton className="h-8 w-14" />
-          ) : (
-            <p className="text-3xl font-semibold tabular-nums tracking-tight">{value ?? 0}</p>
-          )}
-          {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
-        </div>
-
+      <CardContent className="flex items-center gap-3 pt-6">
         <span
           className={cn(
             'ring-hairline grid h-11 w-11 shrink-0 place-items-center rounded-xl',
@@ -62,6 +50,16 @@ export function StatCard({
         >
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
+
+        <div className="min-w-0 space-y-0.5">
+          <p className="truncate text-xs font-medium text-muted-foreground">{label}</p>
+          {isLoading ? (
+            <Skeleton className="h-7 w-14" />
+          ) : (
+            <p className="text-2xl font-bold tabular-nums tracking-tight">{value ?? 0}</p>
+          )}
+          {hint && <p className="truncate text-xs text-muted-foreground">{hint}</p>}
+        </div>
       </CardContent>
     </Card>
   )

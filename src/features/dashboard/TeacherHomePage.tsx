@@ -23,7 +23,7 @@ import { supabase } from '@/integrations/supabase/client'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { StatCard } from '@/components/common/StatCard'
-import { PageHeader } from '@/components/common/PageHeader'
+import { WelcomeBanner } from '@/components/common/WelcomeBanner'
 import { UserAvatar } from '@/components/common/UserAvatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -180,9 +180,11 @@ export function TeacherHomePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={`Welcome${profile?.full_name ? `, ${profile.full_name}` : ''} 👋`}
-        description="Here's what's happening with your courses."
+      <WelcomeBanner
+        title={`Welcome${profile?.full_name ? `, ${profile.full_name}` : ''}!`}
+        subtitle="Here's what's happening with your courses today."
+        action={{ label: 'My courses', to: '/teacher/courses' }}
+        illustration={BookOpen}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

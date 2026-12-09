@@ -26,7 +26,7 @@ import {
 import { supabase } from '@/integrations/supabase/client'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { StatCard } from '@/components/common/StatCard'
-import { PageHeader } from '@/components/common/PageHeader'
+import { WelcomeBanner } from '@/components/common/WelcomeBanner'
 import { ErrorState } from '@/components/common/ErrorState'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -133,13 +133,16 @@ export function AdminHomePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Platform Overview"
-        description={`Manage and monitor your SHARPOINT platform${
+      <WelcomeBanner
+        title="Platform overview"
+        subtitle={`Manage and monitor SHARPOINT${
           profile?.full_name ? ` · signed in as ${profile.full_name}` : ''
         }.`}
-        actions={
-          <div className="flex items-center gap-2">
+        action={{ label: 'Open analytics', to: '/admin/analytics' }}
+        illustration={ShieldCheck}
+      />
+
+      <div className="flex items-center gap-2">
             {data && data.openReports > 0 && (
               <Badge variant="warning" className="gap-1">
                 <Flag className="h-3 w-3" aria-hidden="true" />
@@ -149,9 +152,7 @@ export function AdminHomePage() {
             <Badge variant={capabilities.isOwner ? 'default' : 'muted'}>
               {capabilities.isOwner ? 'Owner' : 'Administrator'}
             </Badge>
-          </div>
-        }
-      />
+      </div>
 
       {stats.isError && <ErrorState description="We could not load the platform overview." onRetry={() => stats.refetch()} />}
 
