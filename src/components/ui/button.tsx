@@ -13,12 +13,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-brand-gradient text-primary-foreground shadow-brand hover:brightness-[1.08]',
-        destructive:
-          'bg-gradient-to-b from-destructive to-destructive/90 text-destructive-foreground shadow-sm hover:shadow-md hover:brightness-[1.08]',
-        success:
-          'bg-gradient-to-b from-success to-success/90 text-success-foreground shadow-sm hover:brightness-[1.08]',
+        /*
+         * Solid, not a gradient.
+         *
+         * The design reference uses flat blue buttons throughout the signed-in
+         * app; a blue→violet gradient on every action made the primary colour
+         * inconsistent with the badges, the active nav item and the tiles. The
+         * landing page's gradient pill is unaffected — it sets its own
+         * background in LandingPage.css.
+         */
+        default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
+        destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
+        success: 'bg-success text-success-foreground shadow-sm hover:bg-success/90',
         outline:
           'border border-input bg-background/60 shadow-sm backdrop-blur hover:border-primary/50 hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',

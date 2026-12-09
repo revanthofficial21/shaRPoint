@@ -160,7 +160,7 @@ export function OpportunitiesPage() {
               onClick={() => setCategory(c)}
               className={
                 active
-                  ? 'bg-brand-gradient shadow-brand rounded-full px-3.5 py-1.5 text-xs font-medium capitalize text-primary-foreground'
+                  ? 'bg-primary rounded-full px-3.5 py-1.5 text-xs font-medium capitalize text-primary-foreground shadow-sm'
                   : 'rounded-full border border-border/70 bg-background px-3.5 py-1.5 text-xs font-medium capitalize text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground'
               }
             >

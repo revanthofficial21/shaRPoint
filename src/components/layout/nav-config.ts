@@ -34,6 +34,7 @@ const studentNav: NavItem[] = [
   { to: '/app/groups', label: 'Study Groups', icon: Users },
   { to: '/app/opportunities', label: 'Opportunities', icon: Briefcase },
   { to: '/app/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/app/notifications', label: 'Notifications', icon: Bell },
   { to: '/app/leaderboard', label: 'Leaderboard', icon: Trophy },
   { to: '/app/assistant', label: 'AI Assistant', icon: Bot },
   { to: '/app/profile', label: 'Profile', icon: GraduationCap },
@@ -51,6 +52,7 @@ const teacherNav: NavItem[] = [
   { to: '/teacher/analytics', label: 'Analytics', icon: BarChart3 },
   // Messaging is one route for every role — the sidebar is chosen by role, not path.
   { to: '/app/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/app/notifications', label: 'Notifications', icon: Bell },
   { to: '/teacher/profile', label: 'Profile', icon: GraduationCap },
   { to: '/teacher/settings', label: 'Settings', icon: Settings },
 ]

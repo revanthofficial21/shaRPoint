@@ -10,6 +10,11 @@ import { AppShell } from '@/components/layout/AppShell'
 import { StudentHomePage } from '@/features/dashboard/StudentHomePage'
 import { TeacherHomePage } from '@/features/dashboard/TeacherHomePage'
 import { AdminHomePage } from '@/features/dashboard/AdminHomePage'
+import { ProfilePage } from '@/features/profiles/ProfilePage'
+import { ResourcesPage } from '@/features/resources/ResourcesPage'
+import { MessagesPage } from '@/features/messaging/MessagesPage'
+import { OpportunitiesPage } from '@/features/opportunities/OpportunitiesPage'
+import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 
 const ok = async () => ({ error: null })
 const role = new URLSearchParams(location.search).get('as') ?? 'student'
@@ -55,12 +60,17 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={qc}>
       <ThemeProvider>
       <AuthContext.Provider value={auth}>
-        <MemoryRouter initialEntries={[new URLSearchParams(location.search).get('as') === 'teacher' ? '/teacher' : new URLSearchParams(location.search).get('as') === 'admin' ? '/admin' : '/app']}>
+        <MemoryRouter initialEntries={[new URLSearchParams(location.search).get('page') ?? (new URLSearchParams(location.search).get('as') === 'teacher' ? '/teacher' : new URLSearchParams(location.search).get('as') === 'admin' ? '/admin' : '/app')]}>
           <Routes>
             <Route element={<AppShell />}>
               <Route path="/app" element={<StudentHomePage />} />
             <Route path="/teacher" element={<TeacherHomePage />} />
             <Route path="/admin" element={<AdminHomePage />} />
+            <Route path="/app/profile" element={<ProfilePage />} />
+            <Route path="/app/resources" element={<ResourcesPage />} />
+            <Route path="/app/messages" element={<MessagesPage />} />
+            <Route path="/app/opportunities" element={<OpportunitiesPage />} />
+            <Route path="/app/notifications" element={<NotificationsPage />} />
             </Route>
           </Routes>
         </MemoryRouter>

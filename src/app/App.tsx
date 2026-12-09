@@ -65,6 +65,10 @@ const LeaderboardPage = page(
   'LeaderboardPage',
 )
 const MessagesPage = page(() => import('@/features/messaging/MessagesPage'), 'MessagesPage')
+const NotificationsPage = page(
+  () => import('@/features/notifications/NotificationsPage'),
+  'NotificationsPage',
+)
 const AssistantPage = page(() => import('@/features/ai/AssistantPage'), 'AssistantPage')
 
 const CoursesManagePage = page(
@@ -149,6 +153,7 @@ export default function App() {
 
             {/* advanced layer */}
             <Route path="/app/messages" element={<MessagesPage />} />
+        <Route path="/app/notifications" element={<NotificationsPage />} />
             <Route path="/app/assistant" element={<AssistantPage />} />
           </Route>
 

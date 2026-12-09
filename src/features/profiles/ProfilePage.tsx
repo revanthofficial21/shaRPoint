@@ -10,11 +10,14 @@ import { supabase } from '@/integrations/supabase/client'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Link } from 'react-router-dom'
+import { ROLE_LABEL } from '@/lib/permissions'
 import { toUserMessage } from '@/lib/utils'
 
 const schema = z.object({
@@ -32,7 +35,7 @@ type FormValues = z.input<typeof schema>
 
 export function ProfilePage() {
   const { user } = useAuth()
-  const { profile, isLoading, refetch, capabilities } = useSessionContext()
+  const { profile, isLoading, refetch, capabilities, roles } = useSessionContext()
   const isStaff = capabilities.isTeacher || capabilities.isAdmin
   const queryClient = useQueryClient()
   const [uploading, setUploading] = useState(false)
@@ -136,33 +139,54 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
         <p className="text-sm text-muted-foreground">This information is visible to your campus.</p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Photo</CardTitle>
-          <CardDescription>PNG or JPG, up to 5 MB.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex items-center gap-4">
-          <UserAvatar name={profile?.full_name} src={profile?.avatar_url} size={64} />
-          <Button variant="outline" asChild disabled={uploading}>
-            <label className="cursor-pointer">
-              {uploading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Upload className="h-4 w-4" />
-              )}
-              Upload photo
-              <input type="file" accept="image/*" className="hidden" onChange={handleAvatar} />
-            </label>
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+        {/* summary — the reference puts the identity card beside the form */}
+        <Card className="h-fit">
+          <CardContent className="flex flex-col items-center gap-3 pt-7 text-center">
+            <UserAvatar name={profile?.full_name} src={profile?.avatar_url} size={104} />
 
+            <div className="min-w-0 space-y-0.5">
+              <p className="truncate text-lg font-semibold">
+                {profile?.full_name || 'Your name'}
+              </p>
+              <p className="truncate text-sm text-muted-foreground">{profile?.email}</p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-1">
+              {roles.map((role) => (
+                <Badge key={role} variant="muted">
+                  {ROLE_LABEL[role]}
+                </Badge>
+              ))}
+            </div>
+
+            <div className="w-full space-y-2 pt-1">
+              <Button variant="outline" className="w-full gap-2" asChild disabled={uploading}>
+                <label className="cursor-pointer">
+                  {uploading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4" />
+                  )}
+                  {uploading ? 'Uploading…' : 'Change photo'}
+                  <input type="file" accept="image/*" className="hidden" onChange={handleAvatar} />
+                </label>
+              </Button>
+              <p className="text-xs text-muted-foreground">PNG or JPG, up to 5 MB.</p>
+              <Button variant="ghost" size="sm" className="w-full" asChild>
+                <Link to="/app/settings">Account settings</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Details</CardTitle>
@@ -246,6 +270,8 @@ export function ProfilePage() {
           </form>
         </CardContent>
       </Card>
+        </div>
+      </div>
     </div>
   )
 }
