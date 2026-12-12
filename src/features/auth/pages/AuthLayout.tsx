@@ -44,11 +44,19 @@ export function AuthLayout({
       {/* artwork spans the whole page; the panels sit on top of it */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[url('/avatars/campus-hero.webp')] bg-cover bg-center opacity-90"
+        className="absolute inset-0 bg-[url('/avatars/campus-hero.webp')] bg-cover bg-center [filter:brightness(1.18)_saturate(1.1)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#03081b]/80 via-[#040a1f]/50 to-[#040a1f]/30"
+        className="absolute inset-0 bg-gradient-to-r from-[#040b22]/62 via-[#04102b]/40 to-[#04102b]/18"
+      />
+      {/* A warm multiply trims blue specifically. The artwork is a night image and
+          runs blue-heavy; the reference is a warmer, lighter campus. Multiplying by
+          a warm off-white cuts blue ~26% and green ~11% while leaving red alone,
+          which lands on the reference's tone. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#ffe3bd] mix-blend-multiply"
       />
 
       {topRight && (
@@ -62,6 +70,12 @@ export function AuthLayout({
           <div
             aria-hidden="true"
             className="pointer-events-none absolute bottom-0 left-[3%] h-[42%] w-[44%] bg-[url('/avatars/campus-student-hero.webp')] bg-contain bg-left-bottom bg-no-repeat opacity-95"
+          />
+          {/* a soft scrim under the copy only, so the brighter artwork does not wash
+              out the headline and subhead */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_65%_at_18%_42%,rgba(3,8,26,.72),transparent_72%)]"
           />
           <Link to="/" className="relative z-10 flex items-center gap-3 text-white">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(47,107,255,.45)]">
@@ -84,7 +98,7 @@ export function AuthLayout({
                 Possibilities.
               </span>
             </h2>
-            <p className="text-xl text-slate-300">
+            <p className="text-xl text-slate-200 [text-shadow:0_2px_14px_rgba(2,6,20,.85)]">
               Connect Minds. Share Knowledge. Build Your Future.
             </p>
 
