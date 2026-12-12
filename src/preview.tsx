@@ -27,6 +27,7 @@ const auth: AuthContextValue = {
   user: { id: USER_ID, email: 'revanth@campus.edu' } as unknown as AuthContextValue['user'],
   loading: false,
   signIn: ok,
+  signInWithProvider: ok,
   signUp: async () => ({ error: null, needsVerification: false }),
   signOut: async () => {},
   signOutEverywhere: ok,

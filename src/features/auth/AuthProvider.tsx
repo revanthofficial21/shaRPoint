@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { toUserMessage } from '@/lib/utils'
 import { supabase } from '@/integrations/supabase/client'
 import { authErrorMessage } from '@/lib/auth-errors'
 import { AuthContext, type AuthContextValue, type SignUpInput } from './auth-context'
@@ -48,6 +49,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const signInWithProvider = useCallback<AuthContextValue['signInWithProvider']>(
+    async (provider) => {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: `${window.location.origin}/auth/callback` },
+      })
+      return { error: error ? toUserMessage(error) : null }
+    },
+    [],
+  )
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
   }, [])
@@ -79,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: session?.user ?? null,
       loading,
       signIn,
+      signInWithProvider,
       signUp,
       signOut,
       signOutEverywhere,
@@ -89,6 +102,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       loading,
       signIn,
+      signInWithProvider,
       signUp,
       signOut,
       signOutEverywhere,

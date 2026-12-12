@@ -9,6 +9,7 @@ import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { AuthLayout } from './AuthLayout'
 import { Button } from '@/components/ui/button'
+import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -96,6 +97,8 @@ export function SignInPage() {
           Sign in
         </Button>
       </form>
+
+      <SocialAuthButtons />
     </AuthLayout>
   )
 }

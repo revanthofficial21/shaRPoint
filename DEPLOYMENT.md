@@ -69,6 +69,22 @@ select
 
 ---
 
+### Social sign-in (optional)
+
+The sign-up and sign-in pages offer **Continue with Google** and **Continue with
+Microsoft**. Both call `supabase.auth.signInWithOAuth`, so they only work once the
+provider exists in Supabase:
+
+1. **Supabase → Authentication → Providers** → enable **Google** and/or **Azure**.
+2. Paste the provider's client id and secret (from Google Cloud Console or the
+   Azure portal).
+3. In the provider's allowed redirect URIs, add
+   `https://<your-project-ref>.supabase.co/auth/v1/callback`.
+
+Until a provider is enabled the button reports the provider error to the user
+rather than failing silently — nothing is faked. Email and password sign-up works
+with no configuration at all.
+
 ## 3. Verify the security rules
 
 Run `supabase/tests/rls.sql` in the SQL editor. It seeds a small scenario, tries to

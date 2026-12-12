@@ -16,6 +16,11 @@ export interface AuthContextValue {
   loading: boolean
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
   signUp: (input: SignUpInput) => Promise<{ error: string | null; needsVerification: boolean }>
+  /**
+   * Starts a social sign-in. The provider must be enabled in the Supabase
+   * dashboard first — the button cannot conjure credentials that do not exist.
+   */
+  signInWithProvider: (provider: 'google' | 'azure') => Promise<{ error: string | null }>
   signOut: () => Promise<void>
   /** Ends every session for this account, not just the current one. */
   signOutEverywhere: () => Promise<{ error: string | null }>

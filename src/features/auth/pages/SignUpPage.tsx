@@ -3,11 +3,22 @@ import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { CheckCircle2, GraduationCap, Loader2, Users } from 'lucide-react'
+import {
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Loader2,
+  Lock,
+  Mail,
+  User,
+  Users,
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
 import { Button } from '@/components/ui/button'
+import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -42,6 +53,8 @@ export function SignUpPage() {
   const [role, setRole] = useState<'student' | 'teacher'>('student')
   const [formError, setFormError] = useState<string | null>(null)
   const [verificationSent, setVerificationSent] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
 
   const {
     register,
@@ -112,13 +125,20 @@ export function SignUpPage() {
                 key={option.value}
                 type="button"
                 onClick={() => setRole(option.value)}
+                aria-pressed={role === option.value}
                 className={cn(
-                  'rounded-lg border p-3 text-left transition-colors',
+                  'relative rounded-xl border p-3 text-left transition-colors',
                   role === option.value
-                    ? 'border-primary bg-accent'
+                    ? 'border-primary bg-accent ring-1 ring-primary/30'
                     : 'border-input hover:bg-muted',
                 )}
               >
+                {role === option.value && (
+                  <CheckCircle2
+                    className="absolute right-2.5 top-2.5 h-4 w-4 text-primary"
+                    aria-hidden="true"
+                  />
+                )}
                 <option.icon className="h-4 w-4 text-primary" />
                 <p className="mt-1.5 text-sm font-medium">{option.label}</p>
                 <p className="text-xs text-muted-foreground">{option.blurb}</p>
@@ -133,37 +153,69 @@ export function SignUpPage() {
 
         <div className="space-y-2">
           <Label htmlFor="fullName">Full name</Label>
-          <Input id="fullName" autoComplete="name" {...register('fullName')} />
+          <div className="relative">
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="fullName" className="pl-9" autoComplete="name" placeholder="Enter your full name" {...register('fullName')} />
+          </div>
           {errors.fullName && <p className="text-xs text-destructive">{errors.fullName.message}</p>}
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" autoComplete="email" {...register('email')} />
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="email" type="email" className="pl-9" autoComplete="email" placeholder="you@campus.edu" {...register('email')} />
+          </div>
           {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              {...register('password')}
-            />
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <Input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                className="pl-9 pr-10"
+                autoComplete="new-password"
+                placeholder="Create a strong password"
+                {...register('password')}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             {errors.password && (
               <p className="text-xs text-destructive">{errors.password.message}</p>
             )}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirm">Confirm</Label>
-            <Input
-              id="confirm"
-              type="password"
-              autoComplete="new-password"
-              {...register('confirm')}
-            />
+            <Label htmlFor="confirm">Confirm password</Label>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <Input
+                id="confirm"
+                type={showConfirm ? 'text' : 'password'}
+                className="pl-9 pr-10"
+                autoComplete="new-password"
+                placeholder="Confirm your password"
+                {...register('confirm')}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((v) => !v)}
+                aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:text-foreground"
+              >
+                {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             {errors.confirm && <p className="text-xs text-destructive">{errors.confirm.message}</p>}
           </div>
         </div>
@@ -173,6 +225,8 @@ export function SignUpPage() {
           Create account
         </Button>
       </form>
+
+      <SocialAuthButtons />
     </AuthLayout>
   )
 }
