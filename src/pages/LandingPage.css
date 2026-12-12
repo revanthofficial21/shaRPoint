@@ -19,22 +19,22 @@
   background: rgba(3,13,37,.96);
 }
 .sp-header-inner {
-  width: min(1600px,100%); height: 96px; margin: auto;
+  width: min(1600px,100%); height: 80px; margin: auto;
   padding: 0 32px; display: flex; align-items: center;
   justify-content: space-between; gap: 24px;
 }
 .sp-brand { display:flex; align-items:center; gap:10px; color:white; flex-shrink:0; }
 .sp-brand-icon {
-  width:58px; height:58px; flex-shrink:0; display:grid; place-items:center;
+  width:42px; height:42px; flex-shrink:0; display:grid; place-items:center;
   border-radius:14px; color:#1b46ec;
   background:linear-gradient(145deg,#ffffff,#d7e3ff);
   box-shadow:0 8px 20px rgba(27,70,236,.32);
 }
 .sp-brand-copy { display:flex; flex-direction:column; gap:3px; }
-.sp-brand-copy strong { font-size:40px; font-weight:850; letter-spacing:-1.4px; }
-.sp-brand-copy small { color:#d0dcf4; font-size:14px; letter-spacing:1.1px; }
+.sp-brand-copy strong { font-size:23px; font-weight:800; letter-spacing:-.5px; }
+.sp-brand-copy small { color:#b9c8e4; font-size:11.5px; letter-spacing:.9px; }
 .sp-nav { display:flex; align-items:center; gap:25px; }
-.sp-nav a { color:#dce5fb; font-size:16px; }
+.sp-nav a { color:#c9d6ef; font-size:14.5px; }
 .sp-nav a:hover { color:#43dfff; }
 .sp-header-actions { display:flex; align-items:center; gap:12px; }
 /*
@@ -160,8 +160,8 @@
    * 1098px at 1672 wide, which this typeface reaches at ~94px. Two earlier guesses
    * (74px, then 80px) both came out short.
    */
-  font-size:clamp(46px,5.62vw,94px);
-  line-height:1.02; letter-spacing:-3.4px; font-weight:900;
+  font-size:clamp(40px,4.6vw,76px);
+  line-height:1.05; letter-spacing:-2.2px; font-weight:800;
 }
 .sp-hero h1 span {
   display:inline-block; padding:4px 0 7px;
@@ -182,7 +182,7 @@
 }
 .sp-hero-copy h2 {
   margin:16px 0 13px; color:#f0f4ff;
-  max-width:790px; font-size:clamp(17px,1.86vw,27px); line-height:1.4; font-weight:700;
+  max-width:720px; font-size:clamp(16px,1.5vw,22px); line-height:1.45; font-weight:700;
 }
 .sp-hero-description {
   max-width:640px; margin:0; color:#c3d1ee;
@@ -451,7 +451,7 @@
 .sp-stats {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
   max-width:780px; margin-top:36px; padding:18px 6px;
-  border:1px solid rgba(143,174,255,.22); border-radius:18px;
+  border:1px solid rgba(143,174,255,.22); border-radius:16px;
   background:rgba(6,20,52,.62);
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
 }
@@ -466,7 +466,7 @@
   width:44px; height:44px; flex-shrink:0; display:grid; place-items:center;
   border-radius:12px;
 }
-.sp-stat strong { color:#fff; font-size:27px; font-weight:900; line-height:1.05; }
+.sp-stat strong { color:#fff; font-size:24px; font-weight:800; line-height:1.1; }
 .sp-stat-text>span { color:#c9d8f4; font-size:13px; white-space:nowrap; }
 
 /* ── features ─────────────────────────────────────────────────────────────── */
@@ -479,8 +479,8 @@
   margin-bottom:30px;
 }
 .sp-features-head h2 {
-  margin:0; color:#fff; font-size:clamp(20px,2.1vw,28px);
-  font-weight:800; letter-spacing:-.6px; white-space:nowrap;
+  margin:0; color:#fff; font-size:clamp(18px,1.8vw,24px);
+  font-weight:800; letter-spacing:-.4px; white-space:nowrap;
 }
 .sp-features-rule {
   height:1px; width:min(200px,18vw);
@@ -496,7 +496,7 @@
 .sp-feature-card {
   display:flex; flex-direction:column; align-items:center; gap:10px;
   padding:24px 18px; text-align:center; text-decoration:none;
-  border:1px solid rgba(120,160,240,.18); border-radius:18px;
+  border:1px solid rgba(120,160,240,.18); border-radius:16px;
   background:rgba(10,26,62,.55);
   transition:transform .18s ease, border-color .18s ease, background .18s ease;
 }
@@ -505,14 +505,23 @@
   border-color:rgba(140,180,255,.45);
   background:rgba(16,38,86,.72);
 }
+/*
+ * Each card carries a `color` from its data, but without these rules the class
+ * resolved to nothing and all five icons rendered as flat white outlines.
+ */
 .sp-feature-icon {
-  width:52px; height:52px; display:grid; place-items:center; border-radius:14px;
+  width:44px; height:44px; display:grid; place-items:center; border-radius:12px;
 }
+.sp-feature-icon.blue   { background:rgba(63,169,255,.16);  color:#7dc4ff; }
+.sp-feature-icon.violet { background:rgba(150,110,245,.18); color:#b79bff; }
+.sp-feature-icon.green  { background:rgba(45,212,160,.16);  color:#4fe0b0; }
+.sp-feature-icon.amber  { background:rgba(245,170,60,.16);  color:#ffc061; }
+.sp-feature-icon.sky    { background:rgba(60,200,235,.16);  color:#63dcf5; }
 .sp-feature-card h3 {
-  margin:0; color:#fff; font-size:15px; font-weight:700; letter-spacing:-.2px;
+  margin:0; color:#fff; font-size:14.5px; font-weight:700; letter-spacing:-.1px;
 }
 .sp-feature-card p {
-  margin:0; color:#b9c9e6; font-size:12.5px; line-height:1.55;
+  margin:0; color:#a8bcdc; font-size:13px; line-height:1.6;
 }
 .sp-feature-link {
   display:inline-flex; align-items:center; gap:5px; margin-top:2px;
