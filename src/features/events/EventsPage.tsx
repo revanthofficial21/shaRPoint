@@ -63,6 +63,7 @@ export function EventsPage() {
   const [cursor, setCursor] = useState(() => new Date())
   const [formOpen, setFormOpen] = useState(false)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [deleteTarget, setDeleteTarget] = useState<EventRow | null>(null)
 
   const days = useMemo(() => {
     const start = startOfWeek(startOfMonth(cursor), WEEK_START)
@@ -82,16 +83,30 @@ export function EventsPage() {
   const createEvent = useCreateEvent()
   const removeEvent = useDeleteEvent()
 
+  // Memoised so the derived maps below are not rebuilt on every render: a bare
+  // `events.data ?? []` produces a new array identity each time.
+  const rows = useMemo(() => events.data ?? [], [events.data])
+
   const byDay = useMemo(() => {
     const map = new Map<string, EventRow[]>()
-    for (const row of events.data ?? []) {
+    for (const row of rows) {
       const key = format(new Date(row.starts_at), 'yyyy-MM-dd')
       const bucket = map.get(key) ?? []
       bucket.push(row)
       map.set(key, bucket)
     }
     return map
-  }, [events.data])
+  }, [rows])
+
+  /*
+   * "Next up" must mean the next event that has not happened yet. Taking
+   * `rows[0]` showed whichever event came first in the visible month, which on
+   * the 20th is an event that finished on the 10th.
+   */
+  const nextEvent = useMemo(() => {
+    const now = Date.now()
+    return rows.find((row) => new Date(row.starts_at).getTime() >= now) ?? null
+  }, [rows])
 
   const canManage = capabilities.canManageCourses
   const monthLabel = format(cursor, 'MMMM yyyy')
@@ -123,6 +138,17 @@ export function EventsPage() {
         onError: (e) => toast.error(toUserMessage(e)),
       },
     )
+  }
+
+  function confirmDelete() {
+    if (!deleteTarget) return
+    removeEvent.mutate(deleteTarget.id, {
+      onSuccess: () => {
+        toast.success('Event removed')
+        setDeleteTarget(null)
+      },
+      onError: (e) => toast.error(toUserMessage(e)),
+    })
   }
 
   return (
@@ -238,16 +264,16 @@ export function EventsPage() {
                             </span>
                           </span>
                           {canManage && (
+                            /*
+                             * Visible on hover AND on keyboard focus. Hover-only
+                             * left the control invisible to anyone tabbing
+                             * through the grid.
+                             */
                             <button
                               type="button"
                               aria-label={`Delete ${event.title}`}
-                              className="shrink-0 opacity-0 transition-opacity group-hover:opacity-70 hover:opacity-100"
-                              onClick={() =>
-                                removeEvent.mutate(event.id, {
-                                  onSuccess: () => toast.success('Event removed'),
-                                  onError: (e) => toast.error(toUserMessage(e)),
-                                })
-                              }
+                              className="shrink-0 rounded opacity-0 transition-opacity group-hover:opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              onClick={() => setDeleteTarget(event)}
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -263,7 +289,7 @@ export function EventsPage() {
         </Card>
       )}
 
-      {!events.isLoading && !events.isError && (events.data ?? []).length === 0 && (
+      {!events.isLoading && !events.isError && rows.length === 0 && (
         <EmptyState
           icon={CalendarDays}
           title="Nothing on the calendar yet"
@@ -273,6 +299,17 @@ export function EventsPage() {
               : 'When staff add events, they will appear here.'
           }
         />
+      )}
+
+      {nextEvent && (
+        <Card>
+          <CardContent className="flex flex-wrap items-center gap-3 py-4 text-sm">
+            <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span className="text-muted-foreground">Next up:</span>
+            <span className="font-medium">{nextEvent.title}</span>
+            <span className="text-muted-foreground">{formatDateTime(nextEvent.starts_at)}</span>
+          </CardContent>
+        </Card>
       )}
 
       {/* ── create ─────────────────────────────────────────────────────────── */}
@@ -367,19 +404,27 @@ export function EventsPage() {
         </DialogContent>
       </Dialog>
 
-      {/* next event, so the page says something useful above the fold */}
-      {!events.isLoading && !events.isError && (events.data ?? []).length > 0 && (
-        <Card>
-          <CardContent className="flex flex-wrap items-center gap-3 py-4 text-sm">
-            <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-            <span className="text-muted-foreground">Next up:</span>
-            <span className="font-medium">{events.data?.[0].title}</span>
-            <span className="text-muted-foreground">
-              {formatDateTime(events.data?.[0].starts_at)}
-            </span>
-          </CardContent>
-        </Card>
-      )}
+      {/* ── delete confirmation ────────────────────────────────────────────── */}
+      <Dialog open={deleteTarget !== null} onOpenChange={(open) => !open && setDeleteTarget(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete this event?</DialogTitle>
+            <DialogDescription>
+              {deleteTarget?.title} will be removed from the calendar for everyone. This cannot be
+              undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteTarget(null)}>
+              Keep it
+            </Button>
+            <Button variant="destructive" onClick={confirmDelete} disabled={removeEvent.isPending}>
+              {removeEvent.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+              Delete event
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
