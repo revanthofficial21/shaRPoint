@@ -37,9 +37,6 @@ export function AuthLayout({
           </p>
         </div>
 
-        <p className="relative text-xs text-slate-500">
-          Built with React, TypeScript, Tailwind and Supabase.
-        </p>
       </div>
 
       {/* Form panel */}
