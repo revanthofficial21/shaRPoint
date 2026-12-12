@@ -29,7 +29,7 @@ export function AuthLayout({
 
         <div className="relative space-y-4">
           <h2 className="text-3xl font-bold leading-tight">
-            One platform for students, teachers and institutions.
+            One platform for learners, educators and institutions.
           </h2>
           <p className="max-w-md text-sm text-slate-400">
             Collaboration, coursework, opportunities and analytics — with role-based access enforced

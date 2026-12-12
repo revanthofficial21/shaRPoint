@@ -1,8 +1,8 @@
 import type { AppRole } from '@/types/database'
 
 export const ROLE_LABEL: Record<AppRole, string> = {
-  student: 'Student',
-  teacher: 'Teacher',
+  student: 'Learner',
+  teacher: 'Educator',
   admin: 'Administrator',
   owner: 'Owner',
 }

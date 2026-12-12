@@ -151,7 +151,7 @@ export function MessagesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Messages"
-        description="Direct conversations with classmates, teachers and staff."
+        description="Direct conversations with classmates, educators and staff."
         actions={
           <Button onClick={() => setPickerOpen(true)}>
             <MessageSquarePlus className="h-4 w-4" /> New message
@@ -166,7 +166,7 @@ export function MessagesPage() {
         <EmptyState
           icon={MessagesSquare}
           title="No conversations yet"
-          description="Start one with a classmate or your teacher."
+          description="Start one with a classmate or your educator."
           action={
             <Button variant="outline" onClick={() => setPickerOpen(true)}>
               Start a conversation

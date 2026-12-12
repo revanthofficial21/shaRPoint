@@ -144,7 +144,7 @@ export function AssignmentDetailPage() {
         <Alert>
           <AlertTitle>Graded</AlertTitle>
           <AlertDescription>
-            Your work has been graded. The result will appear here once your teacher releases it.
+            Your work has been graded. The result will appear here once your educator releases it.
           </AlertDescription>
         </Alert>
       )}
@@ -158,7 +158,7 @@ export function AssignmentDetailPage() {
           {[
             `${UPLOAD_RULES.allowedExtensions.join(', ')} format only`,
             `Maximum size ${UPLOAD_RULES.maxLabel}`,
-            'Full name and student ID required on the document',
+            'Full name and learner ID required on the document',
           ].map((rule) => (
             <div key={rule} className="flex items-start gap-2 text-sm text-muted-foreground">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tile-green" aria-hidden="true" />

@@ -155,8 +155,8 @@ export function SettingsPage() {
           <div className="space-y-2">
             {(
               [
-                ['allowStudentSignup', 'Allow students to register'],
-                ['allowTeacherSignup', 'Allow teachers to register'],
+                ['allowStudentSignup', 'Allow learners to register'],
+                ['allowTeacherSignup', 'Allow educators to register'],
                 ['requireApproval', 'Require administrator approval'],
               ] as const
             ).map(([key, label]) => (

@@ -114,16 +114,16 @@ export function AdminHomePage() {
 
   const distribution = totalRoles
     ? [
-        { name: 'Students', value: data?.students ?? 0, fill: 'hsl(var(--tile-blue))' },
-        { name: 'Teachers', value: data?.teachers ?? 0, fill: 'hsl(var(--tile-violet))' },
+        { name: 'Learners', value: data?.students ?? 0, fill: 'hsl(var(--tile-blue))' },
+        { name: 'Educators', value: data?.teachers ?? 0, fill: 'hsl(var(--tile-violet))' },
         { name: 'Admins', value: data?.admins ?? 0, fill: 'hsl(var(--tile-green))' },
       ]
     : []
 
   const cards = [
     { label: 'Total Users', value: data?.users, icon: Users, tone: 'blue' as const },
-    { label: 'Students', value: data?.students, icon: GraduationCap, tone: 'violet' as const },
-    { label: 'Teachers', value: data?.teachers, icon: UserCheck, tone: 'green' as const },
+    { label: 'Learners', value: data?.students, icon: GraduationCap, tone: 'violet' as const },
+    { label: 'Educators', value: data?.teachers, icon: UserCheck, tone: 'green' as const },
     { label: 'Admins', value: data?.admins, icon: ShieldCheck, tone: 'sky' as const },
     { label: 'Total Courses', value: data?.courses, icon: BookOpen, tone: 'blue' as const },
     { label: 'Assignments', value: data?.assignments, icon: ClipboardList, tone: 'amber' as const },

@@ -128,7 +128,7 @@ export function CoursesManagePage() {
                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Users className="h-3.5 w-3.5" />
-                    {course.course_enrollments?.[0]?.count ?? 0} students
+                    {course.course_enrollments?.[0]?.count ?? 0} learners
                   </span>
                   <span>{course.department?.name ?? 'No department'}</span>
                   {teachers.length > 1 && <span>Team: {teachers.join(', ')}</span>}
@@ -177,7 +177,7 @@ export function CoursesManagePage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit course</DialogTitle>
-            <DialogDescription>Update the details students see.</DialogDescription>
+            <DialogDescription>Update the details learners see.</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">

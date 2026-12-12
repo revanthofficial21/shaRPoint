@@ -220,7 +220,7 @@ export function AssignmentsManagePage() {
           <DialogHeader>
             <DialogTitle>{editingId ? 'Edit assignment' : 'New assignment'}</DialogTitle>
             <DialogDescription>
-              Drafts are invisible to students until you publish.
+              Drafts are invisible to learners until you publish.
             </DialogDescription>
           </DialogHeader>
 

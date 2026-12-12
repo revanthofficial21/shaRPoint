@@ -91,7 +91,7 @@ export function AnnouncementsPage() {
         <EmptyState
           icon={Megaphone}
           title="No announcements yet"
-          description="Publish one to keep your students informed."
+          description="Publish one to keep your learners informed."
           action={
             <Button variant="outline" onClick={() => setOpen(true)}>
               Write an announcement
@@ -108,7 +108,7 @@ export function AnnouncementsPage() {
                 <div className="space-y-1">
                   <CardTitle className="text-base">{item.title}</CardTitle>
                   <CardDescription>
-                    {item.course?.title ?? 'All students'} · {relativeTime(item.publish_at)}
+                    {item.course?.title ?? 'All learners'} · {relativeTime(item.publish_at)}
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function AnnouncementsPage() {
           <DialogHeader>
             <DialogTitle>New announcement</DialogTitle>
             <DialogDescription>
-              Students enrolled in the course will see this immediately.
+              Learners enrolled in the course will see this immediately.
             </DialogDescription>
           </DialogHeader>
 

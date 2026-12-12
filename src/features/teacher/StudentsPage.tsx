@@ -38,7 +38,7 @@ export function StudentsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Students" description="Everyone enrolled in the courses you teach." />
+      <PageHeader title="Learners" description="Everyone enrolled in the courses you teach." />
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-[220px] flex-1">
@@ -71,7 +71,7 @@ export function StudentsPage() {
       {!roster.isLoading && filtered.length === 0 && (
         <EmptyState
           icon={Users}
-          title="No students found"
+          title="No learners found"
           description="Enrolments for your courses will appear here."
         />
       )}
@@ -82,7 +82,7 @@ export function StudentsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Student</TableHead>
+                  <TableHead>Learner</TableHead>
                   <TableHead className="hidden sm:table-cell">Email</TableHead>
                   <TableHead>Course</TableHead>
                   <TableHead className="hidden md:table-cell">Enrolled</TableHead>

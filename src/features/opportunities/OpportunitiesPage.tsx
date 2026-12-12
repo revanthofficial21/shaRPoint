@@ -275,7 +275,7 @@ export function OpportunitiesPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Post an opportunity</DialogTitle>
-            <DialogDescription>Share a role, event or competition with students.</DialogDescription>
+            <DialogDescription>Share a role, event or competition with learners.</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">

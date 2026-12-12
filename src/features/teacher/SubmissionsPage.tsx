@@ -90,7 +90,7 @@ export function SubmissionsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Submissions"
-        description="Review student work, grade it, and release results when you are ready."
+        description="Review learner work, grade it, and release results when you are ready."
         actions={
           <div className="flex items-center gap-3">
             {pending > 0 && <Badge variant="warning">{pending} awaiting grading</Badge>}
@@ -128,7 +128,7 @@ export function SubmissionsPage() {
         <EmptyState
           icon={FileText}
           title="No submissions yet"
-          description="Once students submit work for your assignments it appears here."
+          description="Once learners submit work for your assignments it appears here."
         />
       )}
 
@@ -236,7 +236,7 @@ export function SubmissionsPage() {
                 checked={releaseNow}
                 onChange={(e) => setReleaseNow(e.target.checked)}
               />
-              Release this result to the student now
+              Release this result to the learner now
             </label>
           </div>
 

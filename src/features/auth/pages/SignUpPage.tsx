@@ -30,11 +30,11 @@ type FormValues = z.infer<typeof schema>
 const roleOptions = [
   {
     value: 'student' as const,
-    label: 'Student',
+    label: 'Learner',
     blurb: 'Join groups and coursework',
     icon: GraduationCap,
   },
-  { value: 'teacher' as const, label: 'Teacher', blurb: 'Manage courses and grading', icon: Users },
+  { value: 'teacher' as const, label: 'Educator', blurb: 'Manage courses and grading', icon: Users },
 ]
 
 export function SignUpPage() {

@@ -50,8 +50,8 @@ export function ReportsPage() {
   }))
 
   const roleRows = [
-    { role: 'Students', count: data?.students ?? 0 },
-    { role: 'Teachers', count: data?.teachers ?? 0 },
+    { role: 'Learners', count: data?.students ?? 0 },
+    { role: 'Educators', count: data?.teachers ?? 0 },
     { role: 'Administrators & owners', count: data?.admins ?? 0 },
     { role: 'Suspended / inactive', count: data?.suspended ?? 0 },
   ]

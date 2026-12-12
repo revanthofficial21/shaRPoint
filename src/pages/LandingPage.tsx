@@ -34,8 +34,8 @@ function formatCount(value?: number): string | null {
 
 function buildStats(counts?: PublicStats) {
   return [
-    { value: formatCount(counts?.students), label: counts?.students === 1 ? 'Student' : 'Students', icon: Users, color: 'blue' },
-    { value: formatCount(counts?.teachers), label: counts?.teachers === 1 ? 'Teacher' : 'Teachers', icon: GraduationCap, color: 'cyan' },
+    { value: formatCount(counts?.students), label: counts?.students === 1 ? 'Learner' : 'Learners', icon: Users, color: 'blue' },
+    { value: formatCount(counts?.teachers), label: counts?.teachers === 1 ? 'Educator' : 'Educators', icon: GraduationCap, color: 'cyan' },
     { value: formatCount(counts?.courses), label: counts?.courses === 1 ? 'Course' : 'Courses', icon: BookOpen, color: 'green' },
     { value: formatCount(counts?.opportunities), label: counts?.opportunities === 1 ? 'Opportunity' : 'Opportunities', icon: Sparkles, color: 'purple' },
   ]
@@ -114,7 +114,7 @@ export function LandingPage() {
             {/*
               * Every link here has to lead somewhere.
               *
-              * "For Students", "For Teachers", "Features" and "About" used to be
+              * "For Learners", "For Educators", "Features" and "About" used to be
               * anchors into sections below the hero. Those sections were removed,
               * so four of the five links scrolled to nothing — a dead control is
               * worse than no control. The two role links now go to the real sign-up
@@ -123,8 +123,8 @@ export function LandingPage() {
               */}
             <a href="#home">Home</a>
             <a href="#features">Features</a>
-            <Link to="/sign-up">For Students</Link>
-            <Link to="/sign-up">For Teachers</Link>
+            <Link to="/sign-up">For Learners</Link>
+            <Link to="/sign-up">For Educators</Link>
           </nav>
 
           <div className="sp-header-actions">
@@ -156,7 +156,7 @@ export function LandingPage() {
             <h2>Connect Minds. Share Knowledge. Build Your Future.</h2>
             <p className="sp-hero-description">
               SHARPOINT is an all-in-one academic and collaboration platform
-              where students, teachers and communities come together to learn,
+              where learners, educators and communities come together to learn,
               teach, collaborate and grow.
             </p>
             <div className="sp-hero-actions">
@@ -193,7 +193,7 @@ export function LandingPage() {
           </div>
 
           <div className="sp-hero-visual">
-            <div className="sp-campus-caption">Students<br />Teachers<br />Together<br />Stronger</div>
+            <div className="sp-campus-caption">Learners<br />Educators<br />Together<br />Stronger</div>
             <div className="sp-laptop-caption" aria-hidden="true">Learn<br />Collaborate<br />Grow</div>
             {featureCards.map(({ title, detail, icon: Icon, color }, index) => (
               <div className={`sp-floating-card sp-floating-${index + 1}`} key={title}>

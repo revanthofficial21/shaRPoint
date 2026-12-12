@@ -102,7 +102,7 @@ export function CoursesAdminPage() {
     <div className="space-y-6">
       <PageHeader
         title="Courses"
-        description="Create courses, assign the teachers who deliver them, and archive what is finished."
+        description="Create courses, assign the educators who deliver them, and archive what is finished."
         actions={
           <Button onClick={openCreate}>
             <Plus className="h-4 w-4" /> New course
@@ -124,7 +124,7 @@ export function CoursesAdminPage() {
         <EmptyState
           icon={BookOpen}
           title="No courses yet"
-          description="Create the first course and assign a teacher."
+          description="Create the first course and assign a educator."
           action={
             <Button variant="outline" onClick={openCreate}>
               Create a course
@@ -187,7 +187,7 @@ export function CoursesAdminPage() {
               <CardContent className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Users className="h-3.5 w-3.5" /> Teachers:
+                    <Users className="h-3.5 w-3.5" /> Educators:
                   </span>
                   {assigned.length === 0 && (
                     <span className="text-xs text-muted-foreground">none assigned</span>
@@ -201,7 +201,7 @@ export function CoursesAdminPage() {
                           assignTeacher.mutate(
                             { courseId: course.id, teacherId: t.teacher_id, assign: false },
                             {
-                              onSuccess: () => toast.success('Teacher unassigned'),
+                              onSuccess: () => toast.success('Educator unassigned'),
                               onError: (e) => toast.error(toUserMessage(e)),
                             },
                           )
@@ -222,13 +222,13 @@ export function CoursesAdminPage() {
                         assignTeacher.mutate(
                           { courseId: course.id, teacherId: e.target.value, assign: true },
                           {
-                            onSuccess: () => toast.success('Teacher assigned'),
+                            onSuccess: () => toast.success('Educator assigned'),
                             onError: (error) => toast.error(toUserMessage(error)),
                           },
                         )
                       }}
                     >
-                      <option value="">Assign teacher…</option>
+                      <option value="">Assign educator…</option>
                       {teachers
                         .filter((t) => !assigned.includes(t.id))
                         .map((t) => (
@@ -250,7 +250,7 @@ export function CoursesAdminPage() {
           <DialogHeader>
             <DialogTitle>{editingId ? 'Edit course' : 'New course'}</DialogTitle>
             <DialogDescription>
-              Assign teachers after creating the course, from the course card.
+              Assign educators after creating the course, from the course card.
             </DialogDescription>
           </DialogHeader>
 

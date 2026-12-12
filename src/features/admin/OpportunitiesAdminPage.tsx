@@ -56,7 +56,7 @@ export function OpportunitiesAdminPage() {
         <EmptyState
           icon={Briefcase}
           title="No opportunities found"
-          description="Listings posted by teachers and students appear here."
+          description="Listings posted by educators and learners appear here."
         />
       )}
 

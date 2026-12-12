@@ -70,7 +70,7 @@ export function AssignmentsPage() {
         <EmptyState
           icon={ClipboardList}
           title={filter === 'done' ? 'Nothing submitted yet' : 'No assignments to show'}
-          description="When a teacher publishes an assignment for your course, it appears here."
+          description="When a educator publishes an assignment for your course, it appears here."
         />
       )}
 

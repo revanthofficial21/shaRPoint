@@ -375,8 +375,8 @@ export function EventsPage() {
                   }
                 >
                   <option value="all">Everyone</option>
-                  <option value="student">Students</option>
-                  <option value="teacher">Teachers</option>
+                  <option value="student">Learners</option>
+                  <option value="teacher">Educators</option>
                 </select>
               </div>
             </div>

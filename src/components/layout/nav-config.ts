@@ -46,7 +46,7 @@ const studentNav: NavItem[] = [
 const teacherNav: NavItem[] = [
   { to: '/teacher', label: 'Overview', icon: LayoutDashboard },
   { to: '/teacher/courses', label: 'My Courses', icon: BookOpen },
-  { to: '/teacher/students', label: 'Students', icon: Users },
+  { to: '/teacher/students', label: 'Learners', icon: Users },
   { to: '/teacher/assignments', label: 'Assignments', icon: ClipboardList },
   { to: '/teacher/submissions', label: 'Submissions', icon: FileText },
   { to: '/app/events', label: 'Calendar', icon: CalendarDays },

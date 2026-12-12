@@ -59,7 +59,7 @@ export function AnalyticsPage() {
     }))
 
   const cards = [
-    { label: 'Students', value: totals.students, icon: Users },
+    { label: 'Learners', value: totals.students, icon: Users },
     { label: 'Assignments', value: totals.assignments, icon: BarChart3 },
     { label: 'Submissions', value: totals.submissions, icon: TrendingUp },
     { label: 'Pending grading', value: totals.pending, icon: Clock },

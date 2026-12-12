@@ -90,7 +90,7 @@ export function PrivacyPage() {
           </li>
           <li>
             <strong className="text-foreground">Academic record</strong> — the courses you are
-            enrolled in, assignments you submit, and the grades your teachers give.
+            enrolled in, assignments you submit, and the grades your educators give.
           </li>
           <li>
             <strong className="text-foreground">Content</strong> — posts, comments, study groups,
@@ -118,7 +118,7 @@ export function PrivacyPage() {
         <ul className="list-inside list-disc space-y-1">
           <li>Your profile is visible to signed-in members of the platform.</li>
           <li>
-            A submission, its grade and its feedback are visible to you, the teacher of that course,
+            A submission, its grade and its feedback are visible to you, the educator of that course,
             and administrators — nobody else.
           </li>
           <li>Direct messages are visible only to the people in the conversation.</li>
@@ -171,7 +171,7 @@ export function TermsPage() {
     <LegalLayout title="Terms of service" updated="October 2026">
       <Section heading="Using SHARPOINT">
         <p>
-          SHARPOINT is for students, teachers and administrators at the institution running it. Use
+          SHARPOINT is for learners, educators and administrators at the institution running it. Use
           it for coursework and collaboration. Do not use it to harass anyone, to post content that
           is unlawful or harmful, or to attempt to access parts of the platform your account is not
           entitled to.
@@ -181,7 +181,7 @@ export function TermsPage() {
       <Section heading="Accounts and roles">
         <p>
           You are responsible for keeping your password to yourself. Public sign-up only creates
-          student or teacher accounts — administrator and owner access is provisioned deliberately by
+          learner or educator accounts — administrator and owner access is provisioned deliberately by
           the platform, never through the sign-up form. Attempting to grant yourself a role you were
           not given is a breach of these terms and is blocked and logged by the database.
         </p>

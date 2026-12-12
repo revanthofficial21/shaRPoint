@@ -36,7 +36,7 @@ const MATRIX: { capability: string; roles: AppRole[] }[] = [
   { capability: 'Post opportunities', roles: ['teacher', 'admin', 'owner'] },
   { capability: 'Manage assigned courses', roles: ['teacher', 'admin', 'owner'] },
   { capability: 'Create and grade assignments', roles: ['teacher', 'admin', 'owner'] },
-  { capability: 'Release grades to students', roles: ['teacher', 'admin', 'owner'] },
+  { capability: 'Release grades to learners', roles: ['teacher', 'admin', 'owner'] },
   { capability: 'Manage users, roles and suspensions', roles: ['admin', 'owner'] },
   { capability: 'Moderate content and resolve reports', roles: ['admin', 'owner'] },
   { capability: 'Manage departments and course catalogue', roles: ['admin', 'owner'] },

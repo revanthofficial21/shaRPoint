@@ -154,7 +154,7 @@ export function TeacherHomePage() {
         recent: latest.map((row) => ({
           id: row.id,
           studentId: row.student_id,
-          studentName: personById.get(row.student_id)?.full_name ?? 'A student',
+          studentName: personById.get(row.student_id)?.full_name ?? 'A learner',
           studentAvatar: personById.get(row.student_id)?.avatar_url ?? null,
           assignmentTitle: assignmentTitle.get(row.assignment_id) ?? 'Assignment',
           isNew: row.status === 'submitted',
@@ -173,7 +173,7 @@ export function TeacherHomePage() {
 
   const cards = [
     { label: 'My Courses', value: data?.courseCount, icon: BookOpen, tone: 'blue' as const },
-    { label: 'Total Students', value: data?.studentCount, icon: Users, tone: 'violet' as const },
+    { label: 'Total Learners', value: data?.studentCount, icon: Users, tone: 'violet' as const },
     { label: 'Pending Grading', value: data?.pendingGrading, icon: Clock, tone: 'amber' as const },
     { label: 'Announcements', value: data?.announcements, icon: Bell, tone: 'green' as const },
   ]
