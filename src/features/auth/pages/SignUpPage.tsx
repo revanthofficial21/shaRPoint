@@ -4,23 +4,22 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import {
+  ArrowRight,
   CheckCircle2,
-  Eye,
-  EyeOff,
   GraduationCap,
   Loader2,
   Lock,
   Mail,
   User,
+  UserPlus,
   Users,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
-import { Button } from '@/components/ui/button'
+import { AuthField, PasswordToggle } from '@/features/auth/AuthField'
 import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
 
@@ -72,27 +71,41 @@ export function SignUpPage() {
     })
     if (error) {
       setFormError(error)
+      toast.error(error)
       return
     }
-    if (needsVerification) {
-      setVerificationSent(true)
-      return
-    }
-    toast.success('Account created')
+    if (needsVerification) setVerificationSent(true)
   }
+
+  const signInLink = (
+    <span className="text-sm text-slate-400">
+      Already have an account?{' '}
+      <Link to="/sign-in" className="font-semibold text-sky-400 hover:text-sky-300">
+        Sign In <ArrowRight className="inline h-3.5 w-3.5" aria-hidden="true" />
+      </Link>
+    </span>
+  )
 
   if (verificationSent) {
     return (
-      <AuthLayout title="Check your inbox" subtitle="One more step to activate your account.">
-        <Alert variant="success">
-          <CheckCircle2 className="h-4 w-4" />
-          <AlertDescription>
-            We&apos;ve emailed you a confirmation link. Click it, then sign in.
-          </AlertDescription>
-        </Alert>
-        <Button asChild className="w-full">
-          <Link to="/sign-in">Go to sign in</Link>
-        </Button>
+      <AuthLayout
+        title="Check your inbox"
+        subtitle="One more step to activate your account."
+        topRight={signInLink}
+        emblem={
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-white shadow-[0_0_30px_rgba(90,150,255,.45)]">
+            <Mail className="h-6 w-6" aria-hidden="true" />
+          </span>
+        }
+      >
+        <div className="space-y-4 text-center">
+          <p className="text-sm text-slate-300">
+            We sent a confirmation link to your email. Open it to finish creating your account.
+          </p>
+          <Button asChild className="w-full">
+            <Link to="/sign-in">Go to sign in</Link>
+          </Button>
+        </div>
       </AuthLayout>
     )
   }
@@ -101,14 +114,13 @@ export function SignUpPage() {
     <AuthLayout
       title="Create your account"
       subtitle="Choose how you'll be using SHARPOINT."
-      footer={
-        <>
-          Already have an account?{' '}
-          <Link to="/sign-in" className="font-medium text-primary hover:underline">
-            Sign in
-          </Link>
-        </>
+      topRight={signInLink}
+      emblem={
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-white shadow-[0_0_30px_rgba(90,150,255,.45)]">
+          <UserPlus className="h-6 w-6" aria-hidden="true" />
+        </span>
       }
+      footer={signInLink}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {formError && (
@@ -118,115 +130,102 @@ export function SignUpPage() {
         )}
 
         <div className="space-y-2">
-          <Label>I am joining as</Label>
-          <div className="grid grid-cols-2 gap-2">
+          <p className="text-sm font-semibold text-white">I am joining as</p>
+          <div className="grid grid-cols-2 gap-3">
             {roleOptions.map((option) => (
               <button
                 key={option.value}
                 type="button"
-                onClick={() => setRole(option.value)}
                 aria-pressed={role === option.value}
+                onClick={() => setRole(option.value)}
                 className={cn(
                   'relative rounded-xl border p-3 text-left transition-colors',
                   role === option.value
-                    ? 'border-primary bg-accent ring-1 ring-primary/30'
-                    : 'border-input hover:bg-muted',
+                    ? 'border-sky-400/70 bg-sky-500/10 shadow-[0_0_22px_rgba(56,130,255,.25)]'
+                    : 'border-white/12 bg-white/[0.03] hover:bg-white/[0.06]',
                 )}
               >
                 {role === option.value && (
-                  <CheckCircle2
-                    className="absolute right-2.5 top-2.5 h-4 w-4 text-primary"
-                    aria-hidden="true"
-                  />
+                  <span className="absolute right-2.5 top-2.5 grid h-4 w-4 place-items-center rounded-full bg-sky-400 text-[#04122e]">
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                  </span>
                 )}
-                <option.icon className="h-4 w-4 text-primary" />
-                <p className="mt-1.5 text-sm font-medium">{option.label}</p>
-                <p className="text-xs text-muted-foreground">{option.blurb}</p>
+                <option.icon className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                <p className="mt-1.5 text-sm font-semibold text-white">{option.label}</p>
+                <p className="text-[11px] leading-tight text-slate-400">{option.blurb}</p>
               </button>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">
-            Administrator and owner accounts are provisioned by the platform, never through public
-            sign-up.
-          </p>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="fullName">Full name</Label>
-          <div className="relative">
-            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="fullName" className="pl-9" autoComplete="name" placeholder="Enter your full name" {...register('fullName')} />
-          </div>
-          {errors.fullName && <p className="text-xs text-destructive">{errors.fullName.message}</p>}
-        </div>
+        <AuthField
+          id="fullName"
+          label="Full Name"
+          hint="Enter your full name"
+          icon={User}
+          autoComplete="name"
+          {...register('fullName')}
+        />
+        {errors.fullName && <p className="text-xs text-destructive">{errors.fullName.message}</p>}
 
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="email" type="email" className="pl-9" autoComplete="email" placeholder="you@campus.edu" {...register('email')} />
-          </div>
-          {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
-        </div>
+        <AuthField
+          id="email"
+          label="Email Address"
+          hint="you@campus.edu"
+          icon={Mail}
+          type="email"
+          autoComplete="email"
+          {...register('email')}
+        />
+        {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
 
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                className="pl-9 pr-10"
-                autoComplete="new-password"
-                placeholder="Create a strong password"
-                {...register('password')}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:text-foreground"
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            </div>
-            {errors.password && (
-              <p className="text-xs text-destructive">{errors.password.message}</p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="confirm">Confirm password</Label>
-            <div className="relative">
-              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input
-                id="confirm"
-                type={showConfirm ? 'text' : 'password'}
-                className="pl-9 pr-10"
-                autoComplete="new-password"
-                placeholder="Confirm your password"
-                {...register('confirm')}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirm((v) => !v)}
-                aria-label={showConfirm ? 'Hide password' : 'Show password'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:text-foreground"
-              >
-                {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            </div>
-            {errors.confirm && <p className="text-xs text-destructive">{errors.confirm.message}</p>}
-          </div>
-        </div>
+        <AuthField
+          id="password"
+          label="Password"
+          hint="Create a strong password"
+          icon={Lock}
+          type={showPassword ? 'text' : 'password'}
+          autoComplete="new-password"
+          trailing={
+            <PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />
+          }
+          {...register('password')}
+        />
+        {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-          Create account
+        <AuthField
+          id="confirm"
+          label="Confirm Password"
+          hint="Confirm your password"
+          icon={Lock}
+          type={showConfirm ? 'text' : 'password'}
+          autoComplete="new-password"
+          trailing={
+            <PasswordToggle shown={showConfirm} onToggle={() => setShowConfirm((v) => !v)} />
+          }
+          {...register('confirm')}
+        />
+        {errors.confirm && <p className="text-xs text-destructive">{errors.confirm.message}</p>}
+
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full gap-2 bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white shadow-[0_10px_30px_rgba(80,110,255,.4)] hover:brightness-110"
+        >
+          {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+          Create Account
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
+
+        <p className="text-center text-[11px] leading-relaxed text-slate-500">
+          Administrator and owner accounts are provisioned by the platform, never through public
+          sign-up.
+        </p>
       </form>
 
-      <SocialAuthButtons />
+      <div className="mt-5">
+        <SocialAuthButtons />
+      </div>
     </AuthLayout>
   )
 }

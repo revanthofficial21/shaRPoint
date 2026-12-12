@@ -35,9 +35,9 @@ export function SocialAuthButtons() {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
-        <span className="h-px flex-1 bg-border" />
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">or</span>
-        <span className="h-px flex-1 bg-border" />
+        <span className="h-px flex-1 bg-white/12" />
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">or</span>
+        <span className="h-px flex-1 bg-white/12" />
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -45,8 +45,8 @@ export function SocialAuthButtons() {
           <Button
             key={provider.id}
             type="button"
-            variant="outline"
-            className="gap-2"
+            variant="ghost"
+            className="gap-2 border border-white/15 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] hover:text-white"
             disabled={pending !== null}
             onClick={() => void start(provider.id)}
           >

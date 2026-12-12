@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Mail } from 'lucide-react'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
+import { AuthField } from '@/features/auth/AuthField'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
 const schema = z.object({
@@ -62,11 +61,18 @@ export function ForgotPasswordPage() {
             </Alert>
           )}
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" autoComplete="email" {...register('email')} />
+            <AuthField
+              id="email"
+              label="Email Address"
+              hint="you@campus.edu"
+              icon={Mail}
+              type="email"
+              autoComplete="email"
+              {...register('email')}
+            />
             {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
           </div>
-          <Button type="submit" className="w-full" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting} className="w-full gap-2 bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white hover:brightness-110">
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Send reset link
           </Button>

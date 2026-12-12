@@ -3,15 +3,14 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Lock, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { AuthLayout } from './AuthLayout'
+import { AuthField, PasswordToggle } from '@/features/auth/AuthField'
 import { Button } from '@/components/ui/button'
 import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
 const schema = z.object({
@@ -26,6 +25,7 @@ export function SignInPage() {
   const { capabilities } = useSessionContext()
   const navigate = useNavigate()
   const [formError, setFormError] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
 
   const {
     register,
@@ -51,7 +51,7 @@ export function SignInPage() {
       footer={
         <>
           Don&apos;t have an account?{' '}
-          <Link to="/sign-up" className="font-medium text-primary hover:underline">
+          <Link to="/sign-up" className="font-semibold text-sky-400 hover:text-sky-300">
             Create one
           </Link>
         </>
@@ -64,35 +64,42 @@ export function SignInPage() {
           </Alert>
         )}
 
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@college.edu"
-            {...register('email')}
-          />
-          {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+        <AuthField
+          id="email"
+          label="Email Address"
+          hint="you@campus.edu"
+          icon={Mail}
+          type="email"
+          autoComplete="email"
+          {...register('email')}
+        />
+        {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+
+        <AuthField
+          id="password"
+          label="Password"
+          hint="Your password"
+          icon={Lock}
+          type={showPassword ? 'text' : 'password'}
+          autoComplete="current-password"
+          trailing={
+            <PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />
+          }
+          {...register('password')}
+        />
+        {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
+
+        <div className="text-right">
+          <Link to="/forgot-password" className="text-xs text-sky-400 hover:text-sky-300">
+            Forgot password?
+          </Link>
         </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link to="/forgot-password" className="text-xs text-primary hover:underline">
-              Forgot password?
-            </Link>
-          </div>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            {...register('password')}
-          />
-          {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
-        </div>
-
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full gap-2 bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white shadow-[0_10px_30px_rgba(80,110,255,.4)] hover:brightness-110"
+        >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Sign in
         </Button>

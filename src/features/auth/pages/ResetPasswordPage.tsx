@@ -3,13 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
+import { AuthField } from '@/features/auth/AuthField'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
 const schema = z
@@ -68,9 +67,11 @@ export function ResetPasswordPage() {
           </Alert>
         )}
         <div className="space-y-2">
-          <Label htmlFor="password">New password</Label>
-          <Input
+          <AuthField
             id="password"
+            label="New password"
+            hint="At least 8 characters"
+            icon={Lock}
             type="password"
             autoComplete="new-password"
             {...register('password')}
@@ -78,16 +79,18 @@ export function ResetPasswordPage() {
           {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="confirm">Confirm password</Label>
-          <Input
+          <AuthField
             id="confirm"
+            label="Confirm password"
+            hint="Repeat your new password"
+            icon={Lock}
             type="password"
             autoComplete="new-password"
             {...register('confirm')}
           />
           {errors.confirm && <p className="text-xs text-destructive">{errors.confirm.message}</p>}
         </div>
-        <Button type="submit" className="w-full" disabled={isSubmitting || !user}>
+        <Button type="submit" disabled={isSubmitting || !user} className="w-full gap-2 bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white hover:brightness-110">
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
           Update password
         </Button>
