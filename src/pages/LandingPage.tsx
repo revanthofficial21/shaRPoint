@@ -5,9 +5,13 @@ import {
   BookOpen,
   Bot,
   BriefcaseBusiness,
+  CalendarDays,
+  ClipboardCheck,
+  FolderOpen,
   GraduationCap,
   Sparkles,
   Users,
+  UsersRound,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { usePublicStats, type PublicStats } from '@/features/stats/hooks'
@@ -36,6 +40,54 @@ function buildStats(counts?: PublicStats) {
     { value: formatCount(counts?.opportunities), label: counts?.opportunities === 1 ? 'Opportunity' : 'Opportunities', icon: Sparkles, color: 'purple' },
   ]
 }
+
+/*
+ * The five cards under the hero. Each links to the page that actually does the
+ * job — a landing card that goes nowhere is the same dead control as a dead nav
+ * link. Signed-out visitors land on sign-in, which is the correct next step.
+ */
+const FEATURES = [
+  {
+    title: 'Smart Learning',
+    detail: 'Access courses, resources and track your progress.',
+    cta: 'Explore',
+    to: '/app/courses',
+    icon: BookOpen,
+    color: 'blue',
+  },
+  {
+    title: 'Collaborative Community',
+    detail: 'Connect with peers and faculty members.',
+    cta: 'Join community',
+    to: '/app/community',
+    icon: UsersRound,
+    color: 'violet',
+  },
+  {
+    title: 'Assignments & Grading',
+    detail: 'Submit assignments and view grades instantly.',
+    cta: 'View details',
+    to: '/app/assignments',
+    icon: ClipboardCheck,
+    color: 'green',
+  },
+  {
+    title: 'Events & Calendar',
+    detail: 'Never miss important events and deadlines.',
+    cta: 'See calendar',
+    to: '/app/events',
+    icon: CalendarDays,
+    color: 'amber',
+  },
+  {
+    title: 'Cloud Resources',
+    detail: 'Store and access your study materials securely.',
+    cta: 'Get started',
+    to: '/app/resources',
+    icon: FolderOpen,
+    color: 'sky',
+  },
+]
 
 const featureCards = [
   { title: 'Study Groups', detail: 'Find your people', icon: Users, color: 'cyan' },
@@ -70,12 +122,16 @@ export function LandingPage() {
               * gone rather than left pointing at a void.
               */}
             <a href="#home">Home</a>
+            <a href="#features">Features</a>
             <Link to="/sign-up">For Students</Link>
             <Link to="/sign-up">For Teachers</Link>
           </nav>
 
           <div className="sp-header-actions">
             <ThemeToggle />
+            <Button variant="outline" className="sp-signin-button" asChild>
+              <Link to="/sign-in">Sign In</Link>
+            </Button>
             <Button className="sp-header-cta" asChild>
               <Link to="/sign-up">Get Started <ArrowRight size={15} /></Link>
             </Button>
@@ -93,7 +149,9 @@ export function LandingPage() {
             <h1>
               <span className="sp-line-one">One Campus.</span>
               <br />
-              <span className="sp-line-two">Infinite Possibilities.</span>
+              <span className="sp-line-two">
+                Infinite <span className="sp-word-gradient">Possibilities.</span>
+              </span>
             </h1>
             <h2>Connect Minds. Share Knowledge. Build Your Future.</h2>
             <p className="sp-hero-description">
@@ -123,9 +181,11 @@ export function LandingPage() {
               <div className="sp-stats">
                 {stats.map(({ value, label, icon: Icon, color }) => (
                   <div className="sp-stat" key={label}>
-                    <span className={`sp-stat-icon ${color}`}><Icon size={19} /></span>
-                    {value !== null && <strong>{value}</strong>}
-                    <span>{label}</span>
+                    <span className={`sp-stat-icon ${color}`}><Icon size={20} /></span>
+                    <span className="sp-stat-text">
+                      {value !== null && <strong>{value}</strong>}
+                      <span>{label}</span>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -142,6 +202,26 @@ export function LandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── features ─────────────────────────────────────────────────────── */}
+      <section id="features" className="sp-features">
+        <div className="sp-features-head">
+          <span className="sp-features-rule" aria-hidden="true" />
+          <h2>Explore Our Features</h2>
+          <span className="sp-features-rule" aria-hidden="true" />
+        </div>
+
+        <div className="sp-features-grid">
+          {FEATURES.map(({ title, detail, cta, to, icon: Icon, color }) => (
+            <Link to={to} className="sp-feature-card" key={title}>
+              <span className={`sp-feature-icon ${color}`}><Icon size={22} /></span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <span className="sp-feature-link">{cta} <ArrowRight size={14} /></span>
+            </Link>
+          ))}
         </div>
       </section>
 

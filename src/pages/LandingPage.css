@@ -55,13 +55,18 @@
   box-shadow:0 0 22px rgba(74,84,255,.35);
 }
 .sp-primary-button {
-  color:#1c3cfa!important;
-  background:#f4f8fd!important;
+  color:#fff!important;
+  background:linear-gradient(100deg,#2f6bff,#7a3ff2)!important;
   border-color:transparent!important;
   box-shadow:0 12px 30px rgba(28,60,250,.38);
 }
 .sp-primary-button:hover { background:#ffffff!important; }
 .sp-header-cta { min-height:48px; padding:0 26px!important; font-size:15.5px!important; }
+.sp-signin-button {
+  min-height:44px; padding:0 22px!important; border-radius:999px!important;
+  border-color:rgba(160,190,255,.45)!important; color:#eaf1ff!important;
+  background:rgba(9,22,52,.55)!important; font-size:15px!important;
+}
 .sp-hero {
   position:relative; isolation:isolate;
   /* Fills the viewport below the 72px header, as the reference frames it, so the
@@ -164,10 +169,16 @@
   -webkit-text-fill-color:transparent;
 }
 .sp-line-one { background-image:linear-gradient(100deg,#ffffff 0%,#f9d8fc 50%,#ea95fb 100%); }
-.sp-line-two {
-  /* Cyan is reached earlier so the tail of the line reads cyan, as the
-     reference does, rather than stopping at violet. */
-  background-image:linear-gradient(100deg,#ffffff 0%,#f4c2fb 13%,#ea95fb 33%,#d178f7 54%,#57c9fb 74%,#6fe0ff 90%);
+/*
+ * Every span inside the h1 is background-clipped with a transparent fill (see
+ * `.sp-hero h1 span`), so a span without a background image renders invisible —
+ * which is what happened to the bare word "Infinite" here. Giving the line a flat
+ * white background is what makes it show through the clip.
+ */
+.sp-line-two { background-image:linear-gradient(#ffffff,#ffffff); }
+.sp-word-gradient {
+  background-image:linear-gradient(95deg,#3fa9ff 0%,#6f8bff 38%,#a06bf5 68%,#c26ff2 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .sp-hero-copy h2 {
   margin:16px 0 13px; color:#f0f4ff;
@@ -436,18 +447,84 @@
 .sp-floating-icon.green,.sp-stat-icon.green { background:rgba(18,234,236,.26); color:#3ff0e0; }
 .sp-floating-icon.purple,.sp-stat-icon.purple { background:rgba(126,52,211,.52); color:#d178f7; }
 
-/* ── statistics strip ─────────────────────────────────────────────────────── */
+/* ── statistics band ─────────────────────────────────────────────────────── */
 .sp-stats {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-  max-width:600px; gap:24px; margin-top:38px;
+  max-width:780px; margin-top:36px; padding:18px 6px;
+  border:1px solid rgba(143,174,255,.22); border-radius:18px;
+  background:rgba(6,20,52,.62);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
 }
-.sp-stat { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
+.sp-stat {
+  display:flex; flex-direction:row; align-items:center; gap:12px;
+  min-width:0; padding:0 16px;
+  border-left:1px solid rgba(143,174,255,.18);
+}
+.sp-stat:first-child { border-left:0; }
+.sp-stat-text { display:flex; flex-direction:column; gap:1px; min-width:0; }
 .sp-stat-icon {
-  width:50px; height:50px; display:grid; place-items:center;
-  margin-bottom:5px; border:1px solid rgba(255,255,255,.1); border-radius:14px;
+  width:44px; height:44px; flex-shrink:0; display:grid; place-items:center;
+  border-radius:12px;
 }
-.sp-stat strong { color:#fff; font-size:32px; font-weight:900; line-height:1; }
-.sp-stat>span:last-child { color:#d1def5; font-size:14px; }
+.sp-stat strong { color:#fff; font-size:27px; font-weight:900; line-height:1.05; }
+.sp-stat-text>span { color:#c9d8f4; font-size:13px; white-space:nowrap; }
+
+/* ── features ─────────────────────────────────────────────────────────────── */
+.sp-features {
+  padding:56px 32px 64px;
+  background:linear-gradient(180deg,#02081c,#04102e 55%,#02081c);
+}
+.sp-features-head {
+  display:flex; align-items:center; justify-content:center; gap:18px;
+  margin-bottom:30px;
+}
+.sp-features-head h2 {
+  margin:0; color:#fff; font-size:clamp(20px,2.1vw,28px);
+  font-weight:800; letter-spacing:-.6px; white-space:nowrap;
+}
+.sp-features-rule {
+  height:1px; width:min(200px,18vw);
+  background:linear-gradient(90deg,transparent,rgba(120,170,255,.55));
+}
+.sp-features-rule:last-child {
+  background:linear-gradient(90deg,rgba(120,170,255,.55),transparent);
+}
+.sp-features-grid {
+  display:grid; gap:16px; max-width:1600px; margin:0 auto;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.sp-feature-card {
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  padding:24px 18px; text-align:center; text-decoration:none;
+  border:1px solid rgba(120,160,240,.18); border-radius:18px;
+  background:rgba(10,26,62,.55);
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.sp-feature-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(140,180,255,.45);
+  background:rgba(16,38,86,.72);
+}
+.sp-feature-icon {
+  width:52px; height:52px; display:grid; place-items:center; border-radius:14px;
+}
+.sp-feature-card h3 {
+  margin:0; color:#fff; font-size:15px; font-weight:700; letter-spacing:-.2px;
+}
+.sp-feature-card p {
+  margin:0; color:#b9c9e6; font-size:12.5px; line-height:1.55;
+}
+.sp-feature-link {
+  display:inline-flex; align-items:center; gap:5px; margin-top:2px;
+  color:#7db4ff; font-size:12.5px; font-weight:600;
+}
+@media (max-width:1200px) { .sp-features-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px)  { .sp-features-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px)  {
+  .sp-features-grid { grid-template-columns:minmax(0,1fr); }
+  .sp-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 0; }
+  .sp-stat:nth-child(3) { border-left:0; }
+}
 
 /* ── bottom "Join Now" band ───────────────────────────────────────────────── */
 .sp-bottom-join {

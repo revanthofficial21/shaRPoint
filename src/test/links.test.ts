@@ -47,10 +47,12 @@ describe('in-page links', () => {
   it('the landing nav leads somewhere for every item', () => {
     const landing = fs.readFileSync(path.join(root, 'src', 'pages', 'LandingPage.tsx'), 'utf8')
 
-    // No leftover anchors into removed sections.
-    for (const dead of ['#students', '#teachers', '#features', '#about']) {
+    // No leftover anchors into removed sections. `#features` is no longer dead —
+    // the section is back — and the generic id check above proves it resolves.
+    for (const dead of ['#students', '#teachers', '#about']) {
       expect(landing).not.toContain(dead)
     }
+    expect(landing).toContain('id="features"')
 
     // The role links resolve to a real route.
     expect(landing).toContain('to="/sign-up"')

@@ -17,6 +17,7 @@ import { MessagesPage } from '@/features/messaging/MessagesPage'
 import { OpportunitiesPage } from '@/features/opportunities/OpportunitiesPage'
 import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 import { EventsPage } from '@/features/events/EventsPage'
+import { LandingPage } from '@/pages/LandingPage'
 
 const ok = async () => ({ error: null })
 const role = new URLSearchParams(location.search).get('as') ?? 'student'
@@ -48,6 +49,7 @@ qc.setQueryData(['profile', USER_ID], {
 })
 qc.setQueryData(['roles', USER_ID], [role])
 qc.setQueryData(['account-status', USER_ID], 'active')
+qc.setQueryData(['public-stats'], { students: 1284, teachers: 96, courses: 42, opportunities: 31, resources: 210 })
 
 // Seed the calendar window so the month grid can be seen without a database.
 {
@@ -82,6 +84,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <AuthContext.Provider value={auth}>
         <MemoryRouter initialEntries={[new URLSearchParams(location.search).get('page') ?? (new URLSearchParams(location.search).get('as') === 'teacher' ? '/teacher' : new URLSearchParams(location.search).get('as') === 'admin' ? '/admin' : '/app')]}>
           <Routes>
+            <Route path="/" element={<LandingPage />} />
             <Route element={<AppShell />}>
               <Route path="/app" element={<StudentHomePage />} />
             <Route path="/teacher" element={<TeacherHomePage />} />
