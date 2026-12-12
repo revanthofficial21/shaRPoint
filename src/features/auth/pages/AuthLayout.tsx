@@ -57,8 +57,13 @@ export function AuthLayout({
 
       <div className="relative z-10 grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
         {/* ── brand panel ────────────────────────────────────────────────── */}
-        <div className="hidden flex-col justify-between p-10 lg:flex xl:p-14">
-          <Link to="/" className="flex items-center gap-3 text-white">
+        <div className="hidden flex-col p-10 lg:flex xl:p-14">
+          {/* the student illustration sits at the foot of the panel, as in the reference */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-0 h-[44%] w-[46%] bg-[url('/avatars/campus-student-hero.webp')] bg-contain bg-left-bottom bg-no-repeat opacity-95"
+          />
+          <Link to="/" className="relative z-10 flex items-center gap-3 text-white">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(47,107,255,.45)]">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -70,8 +75,8 @@ export function AuthLayout({
             </span>
           </Link>
 
-          <div className="max-w-xl space-y-6">
-            <h2 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-white xl:text-[54px]">
+          <div className="relative z-10 mt-12 max-w-[860px] space-y-5">
+            <h2 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-white xl:text-[68px]">
               One Campus.
               <br />
               Infinite{' '}
@@ -79,7 +84,7 @@ export function AuthLayout({
                 Possibilities.
               </span>
             </h2>
-            <p className="text-lg text-slate-300">
+            <p className="text-xl text-slate-300">
               Connect Minds. Share Knowledge. Build Your Future.
             </p>
 
@@ -87,16 +92,16 @@ export function AuthLayout({
               {CHIPS.map(({ label, icon: Icon }) => (
                 <span
                   key={label}
-                  className="inline-flex w-[104px] flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-3 text-center text-[11px] font-medium leading-tight text-slate-200 backdrop-blur-sm"
+                  className="inline-flex w-[124px] flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-4 text-center text-[12px] font-medium leading-tight text-slate-200 backdrop-blur-sm"
                 >
-                  <Icon className="h-5 w-5 text-sky-300" aria-hidden="true" />
+                  <Icon className="h-6 w-6 text-sky-300" aria-hidden="true" />
                   {label}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 self-start rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-slate-200 backdrop-blur-sm">
+          <div className="relative z-10 mt-auto inline-flex items-center gap-2.5 self-start rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-slate-200 backdrop-blur-sm">
             <Rocket className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
             {people > 0
               ? `Join ${people.toLocaleString('en-IN')} learners and educators already here.`
@@ -106,7 +111,7 @@ export function AuthLayout({
 
         {/* ── form card ──────────────────────────────────────────────────── */}
         <div className="flex items-center justify-center p-5 sm:p-8">
-          <div className="w-full max-w-lg rounded-3xl border border-sky-400/25 bg-[#081229]/95 p-6 shadow-[0_0_70px_rgba(56,130,255,.22)] sm:p-8">
+          <div className="w-full max-w-[620px] rounded-3xl border border-sky-400/25 bg-[#081229]/95 p-6 shadow-[0_0_70px_rgba(56,130,255,.22)] sm:p-9">
             <Link to="/" className="mb-6 flex items-center gap-2 font-semibold text-white lg:hidden">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
                 <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -117,11 +122,11 @@ export function AuthLayout({
             {emblem && <div className="mb-4 flex justify-center">{emblem}</div>}
 
             <div className="space-y-1 text-center">
-              <h1 className="text-xl font-bold tracking-tight text-white">{title}</h1>
-              <p className="text-sm text-slate-400">{subtitle}</p>
+              <h1 className="text-[30px] font-extrabold tracking-tight text-white">{title}</h1>
+              <p className="text-[13.5px] text-slate-400">{subtitle}</p>
             </div>
 
-            <div className="mt-6">{children}</div>
+            <div className="mt-7">{children}</div>
 
             {footer && <div className="mt-5 text-center text-sm text-slate-400">{footer}</div>}
           </div>

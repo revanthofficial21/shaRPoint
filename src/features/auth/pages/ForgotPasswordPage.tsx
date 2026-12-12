@@ -7,6 +7,7 @@ import { Loader2, Mail } from 'lucide-react'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
 import { AuthField } from '@/features/auth/AuthField'
+import { AuthEmblem } from '@/features/auth/AuthEmblem'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
@@ -39,6 +40,7 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthLayout
+      emblem={<AuthEmblem icon={Mail} />}
       title="Reset your password"
       subtitle="We'll email you a secure link to choose a new password."
       footer={

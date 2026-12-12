@@ -24,16 +24,16 @@ export function AuthField({
   trailing?: ReactNode
 } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 transition-colors focus-within:border-sky-400/60 focus-within:ring-1 focus-within:ring-sky-400/30">
-      <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+    <div className="flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 transition-colors focus-within:border-sky-400/60 focus-within:ring-1 focus-within:ring-sky-400/30">
+      <Icon className="h-[18px] w-[18px] shrink-0 text-slate-200" aria-hidden="true" />
 
       <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="block text-[11px] font-semibold leading-tight text-slate-200">
+        <label htmlFor={id} className="block text-[12.5px] font-semibold leading-tight text-white">
           {label}
         </label>
         <input
           id={id}
-          className="w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-0"
+          className="mt-0.5 w-full border-0 bg-transparent p-0 text-[13.5px] text-white placeholder:text-slate-400 focus:outline-none focus:ring-0"
           placeholder={hint}
           {...input}
         />

@@ -18,6 +18,7 @@ import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
 import { AuthField, PasswordToggle } from '@/features/auth/AuthField'
+import { AuthEmblem } from '@/features/auth/AuthEmblem'
 import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -92,11 +93,7 @@ export function SignUpPage() {
         title="Check your inbox"
         subtitle="One more step to activate your account."
         topRight={signInLink}
-        emblem={
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-white shadow-[0_0_30px_rgba(90,150,255,.45)]">
-            <Mail className="h-6 w-6" aria-hidden="true" />
-          </span>
-        }
+        emblem={<AuthEmblem icon={Mail} />}
       >
         <div className="space-y-4 text-center">
           <p className="text-sm text-slate-300">
@@ -115,11 +112,7 @@ export function SignUpPage() {
       title="Create your account"
       subtitle="Choose how you'll be using SHARPOINT."
       topRight={signInLink}
-      emblem={
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-white shadow-[0_0_30px_rgba(90,150,255,.45)]">
-          <UserPlus className="h-6 w-6" aria-hidden="true" />
-        </span>
-      }
+      emblem={<AuthEmblem icon={UserPlus} />}
       footer={signInLink}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -139,20 +132,20 @@ export function SignUpPage() {
                 aria-pressed={role === option.value}
                 onClick={() => setRole(option.value)}
                 className={cn(
-                  'relative rounded-xl border p-3 text-left transition-colors',
+                  'relative rounded-2xl border px-4 py-3.5 text-left transition-colors',
                   role === option.value
-                    ? 'border-sky-400/70 bg-sky-500/10 shadow-[0_0_22px_rgba(56,130,255,.25)]'
+                    ? 'border-[#4d8dff] bg-[#0f2a63]/60 shadow-[0_0_0_1px_rgba(77,141,255,.55),0_0_26px_rgba(56,130,255,.35)]'
                     : 'border-white/12 bg-white/[0.03] hover:bg-white/[0.06]',
                 )}
               >
                 {role === option.value && (
-                  <span className="absolute right-2.5 top-2.5 grid h-4 w-4 place-items-center rounded-full bg-sky-400 text-[#04122e]">
-                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                  <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-[#2f7bff] text-white">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 )}
-                <option.icon className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                <p className="mt-1.5 text-sm font-semibold text-white">{option.label}</p>
-                <p className="text-[11px] leading-tight text-slate-400">{option.blurb}</p>
+                <option.icon className="h-[18px] w-[18px] text-sky-300" aria-hidden="true" />
+                <p className="mt-2 text-[15px] font-semibold text-white">{option.label}</p>
+                <p className="text-[11.5px] leading-tight text-slate-400">{option.blurb}</p>
               </button>
             ))}
           </div>
@@ -210,17 +203,13 @@ export function SignUpPage() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full gap-2 bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white shadow-[0_10px_30px_rgba(80,110,255,.4)] hover:brightness-110"
+          className="h-12 w-full gap-2 text-[15px] bg-gradient-to-r from-[#2f7bff] via-[#6a5cf0] to-[#a24ff0] text-white shadow-[0_10px_30px_rgba(80,110,255,.4)] hover:brightness-110"
         >
           {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
           Create Account
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
 
-        <p className="text-center text-[11px] leading-relaxed text-slate-500">
-          Administrator and owner accounts are provisioned by the platform, never through public
-          sign-up.
-        </p>
       </form>
 
       <div className="mt-5">

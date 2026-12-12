@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthLayout } from './AuthLayout'
 import { AuthField } from '@/features/auth/AuthField'
+import { AuthEmblem } from '@/features/auth/AuthEmblem'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
@@ -51,7 +52,11 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <AuthLayout title="Choose a new password" subtitle="Make it something strong and unique.">
+    <AuthLayout
+      title="Choose a new password"
+      subtitle="Make it something strong and unique."
+      emblem={<AuthEmblem icon={Lock} />}
+    >
       {!user && (
         <Alert variant="warning">
           <AlertDescription>

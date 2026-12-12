@@ -3,12 +3,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2, Lock, Mail } from 'lucide-react'
+import { Loader2, Lock, LogIn, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
 import { AuthLayout } from './AuthLayout'
 import { AuthField, PasswordToggle } from '@/features/auth/AuthField'
+import { AuthEmblem } from '@/features/auth/AuthEmblem'
 import { Button } from '@/components/ui/button'
 import { SocialAuthButtons } from '@/features/auth/SocialAuthButtons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -46,6 +47,7 @@ export function SignInPage() {
 
   return (
     <AuthLayout
+      emblem={<AuthEmblem icon={LogIn} />}
       title="Welcome back"
       subtitle="Sign in to continue to your dashboard."
       footer={
