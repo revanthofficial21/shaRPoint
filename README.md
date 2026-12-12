@@ -5,7 +5,7 @@ teachers and platform administrators**, built on React + TypeScript + Supabase.
 
 > **Status: complete.** Foundation, student experience, teacher experience, admin/owner
 > console, the advanced layer (realtime messaging, notifications, global search, AI
-> assistant), and the quality pass — 113 tests, an RLS verification suite, an
+> assistant), and the quality pass — 119 tests, an RLS verification suite, an
 > accessibility pass and full deployment docs.
 >
 > **Every route resolves to a real page.** There are no placeholder screens left —
@@ -43,7 +43,7 @@ proven.
 |---|---|---|
 | Migrations applied | `admin_user_directory`, `my_conversations`, the grade guard, 4 audit triggers and realtime membership all present | ✅ `1, 1, 4, 1` |
 | **Security model** | `supabase/tests/rls.sql` against the live database | ✅ **14 / 14 PASS** |
-| Application logic | `npm run test` — 113 tests | ✅ pass |
+| Application logic | `npm run test` — 119 tests | ✅ pass |
 | Types | `npm run typecheck` | ✅ clean |
 | Lint | `npm run lint` | ✅ 0 errors |
 | Production build | `npm run build` | ✅ succeeds |
@@ -93,7 +93,7 @@ Each of these was actively attempted and refused by the database:
 ## Testing
 
 ```bash
-npm run test     # 113 tests, vitest + Testing Library
+npm run test     # 119 tests, vitest + Testing Library
 npm run verify   # typecheck → lint → test → build
 ```
 

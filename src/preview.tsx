@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import '@/styles/globals.css'
 import { AuthContext, type AuthContextValue } from '@/features/auth/auth-context'
+import { startOfMonth, startOfWeek, endOfMonth, endOfWeek, endOfDay } from 'date-fns'
 import { ThemeProvider } from '@/app/theme'
 import { AppShell } from '@/components/layout/AppShell'
 import { StudentHomePage } from '@/features/dashboard/StudentHomePage'
@@ -15,6 +16,7 @@ import { ResourcesPage } from '@/features/resources/ResourcesPage'
 import { MessagesPage } from '@/features/messaging/MessagesPage'
 import { OpportunitiesPage } from '@/features/opportunities/OpportunitiesPage'
 import { NotificationsPage } from '@/features/notifications/NotificationsPage'
+import { EventsPage } from '@/features/events/EventsPage'
 
 const ok = async () => ({ error: null })
 const role = new URLSearchParams(location.search).get('as') ?? 'student'
@@ -47,6 +49,24 @@ qc.setQueryData(['profile', USER_ID], {
 qc.setQueryData(['roles', USER_ID], [role])
 qc.setQueryData(['account-status', USER_ID], 'active')
 
+// Seed the calendar window so the month grid can be seen without a database.
+{
+  const now = new Date()
+  const start = startOfWeek(startOfMonth(now), { weekStartsOn: 1 })
+  const end = endOfWeek(endOfMonth(now), { weekStartsOn: 1 })
+  const at = (day: number, hour: number) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), day, hour, 0, 0)
+    return d.toISOString()
+  }
+  qc.setQueryData(['events', start.toISOString(), endOfDay(end).toISOString()], [
+    { id: 'e1', title: 'Tech Fest 2027', description: 'Annual technology festival', location: 'Main auditorium', starts_at: at(10, 10), ends_at: at(10, 17), audience: 'all', is_published: true, created_by: USER_ID, created_at: at(1, 9) },
+    { id: 'e2', title: 'Project submission deadline', description: null, location: null, starts_at: at(15, 23), ends_at: null, audience: 'student', is_published: true, created_by: USER_ID, created_at: at(1, 9) },
+    { id: 'e3', title: 'Workshop: React basics', description: null, location: 'Lab 2', starts_at: at(20, 15), ends_at: at(20, 17), audience: 'all', is_published: true, created_by: USER_ID, created_at: at(1, 9) },
+    { id: 'e4', title: 'Placement drive', description: null, location: 'Seminar hall', starts_at: at(24, 9), ends_at: null, audience: 'all', is_published: true, created_by: USER_ID, created_at: at(1, 9) },
+  ])
+}
+
+
 const show = (msg: string) => {
   const el = document.getElementById('root')
   if (el) el.innerHTML = '<pre style="padding:20px;font:12px monospace;color:#b00;white-space:pre-wrap">' + msg + '</pre>'
@@ -71,6 +91,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="/app/messages" element={<MessagesPage />} />
             <Route path="/app/opportunities" element={<OpportunitiesPage />} />
             <Route path="/app/notifications" element={<NotificationsPage />} />
+            <Route path="/app/events" element={<EventsPage />} />
             </Route>
           </Routes>
         </MemoryRouter>

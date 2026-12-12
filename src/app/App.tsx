@@ -65,6 +65,7 @@ const LeaderboardPage = page(
   'LeaderboardPage',
 )
 const MessagesPage = page(() => import('@/features/messaging/MessagesPage'), 'MessagesPage')
+const EventsPage = page(() => import('@/features/events/EventsPage'), 'EventsPage')
 const NotificationsPage = page(
   () => import('@/features/notifications/NotificationsPage'),
   'NotificationsPage',
@@ -154,6 +155,7 @@ export default function App() {
             {/* advanced layer */}
             <Route path="/app/messages" element={<MessagesPage />} />
         <Route path="/app/notifications" element={<NotificationsPage />} />
+        <Route path="/app/events" element={<EventsPage />} />
             <Route path="/app/assistant" element={<AssistantPage />} />
           </Route>
 

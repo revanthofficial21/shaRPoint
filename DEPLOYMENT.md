@@ -41,6 +41,7 @@ files alter policies and add functions created by earlier ones.
 | 6 | `0006_phase5.sql` | Audit triggers, last-owner guard, admin RPCs |
 | 7 | `0007_phase6.sql` | Realtime, notification triggers, messaging RPCs |
 | 8 | `0008_public_stats.sql` | `public_platform_stats()` — the aggregate counts on the landing page |
+| 9 | `0009_events.sql` | The `events` table, its RLS policies, and realtime — the Calendar page |
 
 > **The landing page reads migration 8.** Without it the statistics strip simply does
 > not render (it is omitted rather than shown as zeros). The same happens if the

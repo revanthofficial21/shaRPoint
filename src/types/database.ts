@@ -291,6 +291,19 @@ export type NotificationRow = {
   created_at: string
 }
 
+export type EventRow = {
+  id: string
+  title: string
+  description: string | null
+  location: string | null
+  starts_at: string
+  ends_at: string | null
+  audience: 'all' | 'student' | 'teacher'
+  is_published: boolean
+  created_by: string
+  created_at: string
+}
+
 export type RewardRow = {
   user_id: string
   points: number
@@ -399,6 +412,10 @@ export interface Database {
       opportunities: Table<
         OpportunityRow,
         { posted_by: string; title: string } & Partial<OpportunityRow>
+      >
+      events: Table<
+        EventRow,
+        { title: string; starts_at: string; created_by: string } & Partial<EventRow>
       >
       opportunity_bookmarks: Table<
         OpportunityBookmarkRow,
