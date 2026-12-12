@@ -44,11 +44,11 @@ export function AuthLayout({
       {/* artwork spans the whole page; the panels sit on top of it */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[url('/avatars/campus-hero.webp')] bg-cover bg-center opacity-60"
+        className="absolute inset-0 bg-[url('/avatars/campus-hero.webp')] bg-cover bg-center opacity-90"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#03081b]/90 via-[#040a1f]/70 to-[#040a1f]/55"
+        className="absolute inset-0 bg-gradient-to-r from-[#03081b]/80 via-[#040a1f]/50 to-[#040a1f]/30"
       />
 
       {topRight && (
@@ -61,7 +61,7 @@ export function AuthLayout({
           {/* the student illustration sits at the foot of the panel, as in the reference */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 h-[44%] w-[46%] bg-[url('/avatars/campus-student-hero.webp')] bg-contain bg-left-bottom bg-no-repeat opacity-95"
+            className="pointer-events-none absolute bottom-0 left-[3%] h-[42%] w-[44%] bg-[url('/avatars/campus-student-hero.webp')] bg-contain bg-left-bottom bg-no-repeat opacity-95"
           />
           <Link to="/" className="relative z-10 flex items-center gap-3 text-white">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(47,107,255,.45)]">
@@ -92,7 +92,7 @@ export function AuthLayout({
               {CHIPS.map(({ label, icon: Icon }) => (
                 <span
                   key={label}
-                  className="inline-flex w-[124px] flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-4 text-center text-[12px] font-medium leading-tight text-slate-200 backdrop-blur-sm"
+                  className="inline-flex w-[142px] flex-col items-center gap-2 rounded-2xl border border-white/12 bg-white/[0.07] px-2 py-4 text-center text-[12.5px] font-medium leading-snug text-slate-100 backdrop-blur-sm"
                 >
                   <Icon className="h-6 w-6 text-sky-300" aria-hidden="true" />
                   {label}
@@ -101,7 +101,7 @@ export function AuthLayout({
             </div>
           </div>
 
-          <div className="relative z-10 mt-auto inline-flex items-center gap-2.5 self-start rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-slate-200 backdrop-blur-sm">
+          <div className="relative z-10 mt-auto inline-flex items-center gap-2.5 self-start rounded-2xl border border-sky-400/30 bg-[#0a1733]/95 px-4 py-3 text-sm text-slate-100 shadow-[0_10px_30px_rgba(2,8,26,.6)]">
             <Rocket className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
             {people > 0
               ? `Join ${people.toLocaleString('en-IN')} learners and educators already here.`
