@@ -144,8 +144,13 @@ export function SignUpPage() {
                   </span>
                 )}
                 <option.icon className="h-[18px] w-[18px] text-sky-300" aria-hidden="true" />
-                <p className="mt-2 text-[15px] font-semibold text-white">{option.label}</p>
-                <p className="text-[11.5px] leading-tight text-slate-400">{option.blurb}</p>
+                {/* spans, not <p>: a <button> may only contain phrasing content */}
+                <span className="mt-2 block text-[15px] font-semibold text-white">
+                  {option.label}
+                </span>
+                <span className="block text-[11.5px] leading-tight text-slate-400">
+                  {option.blurb}
+                </span>
               </button>
             ))}
           </div>
