@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { ChevronLeft, GraduationCap, LogOut, Menu, Settings, User as UserIcon } from 'lucide-react'
 import { useAuth } from '@/features/auth/auth-context'
 import { useSessionContext } from '@/features/profiles/hooks'
+import { useUnreadMessageCount } from '@/features/messaging/hooks'
 import { ROLE_LABEL } from '@/lib/permissions'
 import { navForRole } from './nav-config'
 import { Badge } from '@/components/ui/badge'
@@ -36,6 +37,7 @@ export function AppShell() {
 
   const primaryRole = roles[0] ?? 'student'
   const items = useMemo(() => navForRole[primaryRole] ?? navForRole.student, [primaryRole])
+  const unreadMessages = useUnreadMessageCount().data ?? 0
 
   async function handleSignOut() {
     await signOut()
@@ -90,6 +92,17 @@ export function AppShell() {
             >
               <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="truncate">{item.label}</span>}
+              {item.to === '/app/messages' && unreadMessages > 0 && (
+                <span
+                  className={cn(
+                    'ml-auto shrink-0 rounded-full bg-primary text-[10px] font-semibold leading-none text-primary-foreground',
+                    collapsed ? 'absolute right-1.5 top-1.5 h-2 w-2 p-0' : 'px-1.5 py-0.5',
+                  )}
+                  aria-label={`${unreadMessages} unread messages`}
+                >
+                  {collapsed ? '' : unreadMessages > 9 ? '9+' : unreadMessages}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>

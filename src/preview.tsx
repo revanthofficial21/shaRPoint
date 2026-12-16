@@ -50,6 +50,7 @@ qc.setQueryData(['profile', USER_ID], {
 })
 qc.setQueryData(['roles', USER_ID], [role])
 qc.setQueryData(['account-status', USER_ID], 'active')
+qc.setQueryData(['unread-messages', USER_ID], 3)
 qc.setQueryData(['public-stats'], { students: 1284, teachers: 96, courses: 42, opportunities: 31, resources: 210 })
 
 // Seed the calendar window so the month grid can be seen without a database.

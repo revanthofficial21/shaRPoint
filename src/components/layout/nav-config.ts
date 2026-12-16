@@ -81,4 +81,3 @@ export const navForRole: Record<AppRole, NavItem[]> = {
   owner: adminNav,
 }
 
-export const notificationsIcon = Bell
