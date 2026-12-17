@@ -1,5 +1,6 @@
 
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   BookOpen,
@@ -16,6 +17,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { usePublicStats, type PublicStats } from '@/features/stats/hooks'
 import { ThemeToggle } from '@/components/common/ThemeToggle'
+import { useAuth } from '@/features/auth/auth-context'
 import './LandingPage.css'
 
 /*
@@ -97,7 +99,25 @@ const featureCards = [
 ]
 
 
+declare global {
+  interface Window {
+    __AUTH_ARRIVAL__?: boolean
+  }
+}
+
 export function LandingPage() {
+  const { user, loading } = useAuth()
+  const navigate = useNavigate()
+
+  /*
+   * Someone who just clicked the confirmation link has a session and no idea
+   * what to do next: the page offers them "Get Started" as if they were new.
+   * Send them straight in.
+   */
+  useEffect(() => {
+    if (user && !loading && window.__AUTH_ARRIVAL__) navigate('/app', { replace: true })
+  }, [user, loading, navigate])
+
   const publicStats = usePublicStats()
   const stats = buildStats(publicStats.data)
 
@@ -129,12 +149,20 @@ export function LandingPage() {
 
           <div className="sp-header-actions">
             <ThemeToggle />
-            <Button variant="outline" className="sp-signin-button" asChild>
-              <Link to="/sign-in">Sign In</Link>
-            </Button>
-            <Button className="sp-header-cta" asChild>
-              <Link to="/sign-up">Get Started <ArrowRight size={15} /></Link>
-            </Button>
+            {user ? (
+              <Button className="sp-header-cta" asChild>
+                <Link to="/app">Go to dashboard <ArrowRight size={15} /></Link>
+              </Button>
+            ) : (
+              <>
+                <Button variant="outline" className="sp-signin-button" asChild>
+                  <Link to="/sign-in">Sign In</Link>
+                </Button>
+                <Button className="sp-header-cta" asChild>
+                  <Link to="/sign-up">Get Started <ArrowRight size={15} /></Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -228,7 +256,9 @@ export function LandingPage() {
       <section className="sp-bottom-join">
         <p>Your campus is already here.</p>
         <Button className="sp-primary-button" asChild>
-          <Link to="/sign-up">Join Now <ArrowRight size={16} /></Link>
+          <Link to={user ? '/app' : '/sign-up'}>
+            {user ? 'Open dashboard' : 'Join Now'} <ArrowRight size={16} />
+          </Link>
         </Button>
       </section>
 

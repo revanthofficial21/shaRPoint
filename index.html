@@ -129,6 +129,20 @@
       })()
     </script>
 
+    <script>
+      /*
+       * Did this page load arrive from an email link?
+       *
+       * supabase-js consumes the token in the URL fragment and clears it, so by
+       * the time React renders there is nothing left to inspect. Recording it
+       * here — before the module bundle runs — is what lets the app send a
+       * just-confirmed user to their dashboard instead of leaving them on the
+       * marketing page wondering whether it worked.
+       */
+      window.__AUTH_ARRIVAL__ = /access_token|refresh_token|type=signup|type=recovery|code=/.test(
+        window.location.hash + window.location.search,
+      )
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
