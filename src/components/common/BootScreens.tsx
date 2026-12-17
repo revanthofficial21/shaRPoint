@@ -1,4 +1,5 @@
 import React from 'react'
+import { reportError } from '@/lib/error-reporting'
 import { AlertTriangle, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -53,7 +54,9 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error('[sharpoint] render error:', error, info)
+    // a caught render error is still a production failure; record it with the
+    // component stack so it can be diagnosed rather than only displayed
+    reportError(error, 'render', { componentStack: info.componentStack })
   }
 
   render() {

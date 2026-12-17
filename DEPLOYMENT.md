@@ -129,6 +129,22 @@ supabase db push          # applies every migration not yet recorded
 `supabase db push` records what it has run in `supabase_migrations.schema_migrations`,
 so a migration is applied exactly once, by anyone, from any machine.
 
+### Error reporting
+
+Runtime errors are captured with the build SHA and kept in `window.__ERRORS__`
+(last 20), and render errors are recorded by the `ErrorBoundary` with their
+component stack.
+
+To forward them somewhere, set one build-time variable:
+
+```
+VITE_ERROR_ENDPOINT=https://your-collector.example/errors
+```
+
+It receives a JSON POST per error (`message`, `stack`, `source`, `url`, `build`,
+`at`). With no endpoint set, errors are still recorded and logged — nothing is
+silently lost, and no third-party SDK is added without your say-so.
+
 ### Knowing which build is live
 
 Vercel passes the commit SHA into the build, and the app announces it:
