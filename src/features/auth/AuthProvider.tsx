@@ -60,6 +60,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [],
   )
 
+  const resendConfirmation = useCallback<AuthContextValue['resendConfirmation']>(
+    async (email) => {
+      const { error } = await supabase.auth.resend({ type: 'signup', email })
+      return { error: error ? authErrorMessage(error) : null }
+    },
+    [],
+  )
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
   }, [])
@@ -92,6 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       signIn,
       signInWithProvider,
+      resendConfirmation,
       signUp,
       signOut,
       signOutEverywhere,
@@ -103,6 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       signIn,
       signInWithProvider,
+      resendConfirmation,
       signUp,
       signOut,
       signOutEverywhere,

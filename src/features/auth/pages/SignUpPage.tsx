@@ -49,10 +49,12 @@ const roleOptions = [
 ]
 
 export function SignUpPage() {
-  const { signUp } = useAuth()
+  const { signUp, resendConfirmation } = useAuth()
   const [role, setRole] = useState<'student' | 'teacher'>('student')
   const [formError, setFormError] = useState<string | null>(null)
   const [verificationSent, setVerificationSent] = useState(false)
+  const [signupEmail, setSignupEmail] = useState('')
+  const [resending, setResending] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
 
@@ -75,7 +77,10 @@ export function SignUpPage() {
       toast.error(error)
       return
     }
-    if (needsVerification) setVerificationSent(true)
+    if (needsVerification) {
+      setSignupEmail(values.email)
+      setVerificationSent(true)
+    }
   }
 
   const signInLink = (
@@ -101,6 +106,24 @@ export function SignUpPage() {
           </p>
           <Button asChild className="w-full">
             <Link to="/sign-in">Go to sign in</Link>
+          </Button>
+
+          {/* the built-in sender is rate-limited, so the mail often never arrives */}
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full text-slate-300 hover:bg-white/[0.06] hover:text-white"
+            disabled={resending || !signupEmail}
+            onClick={async () => {
+              setResending(true)
+              const { error } = await resendConfirmation(signupEmail)
+              setResending(false)
+              if (error) toast.error(error)
+              else toast.success('Confirmation email sent again — check your inbox.')
+            }}
+          >
+            {resending && <Loader2 className="h-4 w-4 animate-spin" />}
+            Resend confirmation email
           </Button>
         </div>
       </AuthLayout>

@@ -32,6 +32,7 @@ function authValue(signIn: AuthContextValue['signIn']): AuthContextValue {
     loading: false,
     signIn,
     signInWithProvider: ok,
+    resendConfirmation: ok,
     signUp: async () => ({ error: null, needsVerification: false }),
     signOut: async () => {},
     signOutEverywhere: ok,
@@ -80,5 +81,40 @@ describe('SignInPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }))
 
     await waitFor(() => expect(screen.getByText('Invalid login credentials')).toBeInTheDocument())
+  })
+
+  it('offers a resend when confirmation is what blocks the sign-in', async () => {
+    const signIn = vi.fn(async () => ({
+      error: 'Please confirm your email address first — check your inbox for the confirmation link.',
+    }))
+    renderSignIn(signIn)
+
+    fireEvent.change(screen.getByLabelText('Email Address'), {
+      target: { value: 'new@campus.edu' },
+    })
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'correct-horse' } })
+    fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }))
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /resend confirmation email/i }),
+      ).toBeInTheDocument(),
+    )
+  })
+
+  it('does not offer a resend for an ordinary wrong password', async () => {
+    const signIn = vi.fn(async () => ({
+      error: "That email and password don't match. Check them and try again.",
+    }))
+    renderSignIn(signIn)
+
+    fireEvent.change(screen.getByLabelText('Email Address'), {
+      target: { value: 'new@campus.edu' },
+    })
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong-pass' } })
+    fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }))
+
+    await waitFor(() => expect(signIn).toHaveBeenCalled())
+    expect(screen.queryByRole('button', { name: /resend confirmation email/i })).toBeNull()
   })
 })

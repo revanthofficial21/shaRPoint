@@ -21,6 +21,12 @@ export interface AuthContextValue {
    * dashboard first — the button cannot conjure credentials that do not exist.
    */
   signInWithProvider: (provider: 'google' | 'azure') => Promise<{ error: string | null }>
+  /**
+   * Re-sends the sign-up confirmation email. Supabase's built-in mailer allows
+   * only a couple per hour, so this can itself be rate-limited — the caller
+   * surfaces whatever comes back.
+   */
+  resendConfirmation: (email: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
   /** Ends every session for this account, not just the current one. */
   signOutEverywhere: () => Promise<{ error: string | null }>

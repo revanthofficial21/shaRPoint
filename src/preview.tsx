@@ -28,6 +28,7 @@ const auth: AuthContextValue = {
   loading: false,
   signIn: ok,
   signInWithProvider: ok,
+  resendConfirmation: ok,
   signUp: async () => ({ error: null, needsVerification: false }),
   signOut: async () => {},
   signOutEverywhere: ok,

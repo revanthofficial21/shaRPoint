@@ -22,11 +22,13 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>
 
 export function SignInPage() {
-  const { signIn } = useAuth()
+  const { signIn, resendConfirmation } = useAuth()
   const { capabilities } = useSessionContext()
   const navigate = useNavigate()
   const [formError, setFormError] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
+  const [lastEmail, setLastEmail] = useState('')
+  const [resending, setResending] = useState(false)
 
   const {
     register,
@@ -36,6 +38,7 @@ export function SignInPage() {
 
   async function onSubmit(values: FormValues) {
     setFormError(null)
+    setLastEmail(values.email)
     const { error } = await signIn(values.email, values.password)
     if (error) {
       setFormError(error)
@@ -64,6 +67,30 @@ export function SignInPage() {
           <Alert variant="destructive">
             <AlertDescription>{formError}</AlertDescription>
           </Alert>
+        )}
+
+        {/*
+         * The confirmation mail is rate-limited by Supabase's built-in sender, so
+         * it often never arrives. Without a way to ask again, the account is
+         * stuck — which is exactly how "other people cannot log in" looks.
+         */}
+        {formError && /confirm your email/i.test(formError) && lastEmail && (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={resending}
+            onClick={async () => {
+              setResending(true)
+              const { error } = await resendConfirmation(lastEmail)
+              setResending(false)
+              if (error) toast.error(error)
+              else toast.success('Confirmation email sent — check your inbox.')
+            }}
+          >
+            {resending && <Loader2 className="h-4 w-4 animate-spin" />}
+            Resend confirmation email
+          </Button>
         )}
 
         <AuthField
