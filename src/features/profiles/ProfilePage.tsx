@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ErrorState } from '@/components/common/ErrorState'
 import { Link } from 'react-router-dom'
 import { ROLE_LABEL } from '@/lib/permissions'
 import { toUserMessage } from '@/lib/utils'
@@ -35,7 +36,7 @@ type FormValues = z.input<typeof schema>
 
 export function ProfilePage() {
   const { user } = useAuth()
-  const { profile, isLoading, refetch, capabilities, roles } = useSessionContext()
+  const { profile, isLoading, isError, refetch, capabilities, roles } = useSessionContext()
   const isStaff = capabilities.isTeacher || capabilities.isAdmin
   const queryClient = useQueryClient()
   const [uploading, setUploading] = useState(false)
@@ -127,6 +128,19 @@ export function ProfilePage() {
     } finally {
       setUploading(false)
     }
+  }
+
+  /*
+   * A failed load used to fall through to an empty form. The fields would look
+   * blank rather than broken, and saving would write those blanks over real
+   * profile data.
+   */
+  if (isError) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <ErrorState onRetry={refetch} />
+      </div>
+    )
   }
 
   if (isLoading) {

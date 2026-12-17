@@ -16,12 +16,21 @@ import { describe, expect, it } from 'vitest'
 
 const root = process.cwd()
 
-/** Form-only pages: they submit, they do not read a list to render. */
-const FORM_ONLY = new Set([
+/**
+ * Pages exempt from the check, each for a stated reason — not silently skipped.
+ *
+ * Form-only pages submit; they do not read a list whose emptiness could be
+ * mistaken for a fact. The other two handle failure through a different route:
+ * the assistant only reads a profile for a greeting, and the auth callback has
+ * its own timeout screen rather than a query error state.
+ */
+const EXEMPT = new Set([
   'src/features/auth/pages/SignInPage.tsx',
   'src/features/auth/pages/SignUpPage.tsx',
   'src/features/auth/pages/ForgotPasswordPage.tsx',
   'src/features/auth/pages/ResetPasswordPage.tsx',
+  'src/features/ai/AssistantPage.tsx',
+  'src/features/auth/pages/AuthCallbackPage.tsx',
 ])
 
 function pages(dir: string): string[] {
@@ -40,13 +49,19 @@ describe('page error handling', () => {
 
     for (const file of pages(path.join(root, 'src', 'features'))) {
       const rel = path.relative(root, file).split(path.sep).join('/')
-      if (FORM_ONLY.has(rel)) continue
+      if (EXEMPT.has(rel)) continue
 
       const src = fs.readFileSync(file, 'utf8')
       const readsData = /\buse[A-Z]\w*\(/.test(src)
       if (!readsData) continue
 
-      const handlesError = /isError|ErrorState|error\b/.test(src)
+      /*
+       * `isError` or an ErrorState — NOT a bare `error`. Matching the word `error`
+       * was satisfied by `const { data, error } = await supabase…`, a local
+       * variable inside the query function, so the check passed on TeacherHomePage
+       * while the page never looked at the query's failure state at all.
+       */
+      const handlesError = /isError|ErrorState/.test(src)
       if (!handlesError) missing.push(rel)
     }
 

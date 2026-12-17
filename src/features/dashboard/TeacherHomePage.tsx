@@ -29,6 +29,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ErrorState } from '@/components/common/ErrorState'
 import { relativeTime } from '@/lib/utils'
 
 /*
@@ -212,7 +213,9 @@ export function TeacherHomePage() {
           <CardContent className="space-y-3">
             {dashboard.isLoading && <Skeleton className="h-32 w-full" />}
 
-            {!dashboard.isLoading && (data?.recent.length ?? 0) === 0 && (
+            {dashboard.isError && <ErrorState onRetry={() => dashboard.refetch()} />}
+
+            {!dashboard.isLoading && !dashboard.isError && (data?.recent.length ?? 0) === 0 && (
               <p className="py-8 text-center text-sm text-muted-foreground">
                 Nothing submitted yet.
               </p>

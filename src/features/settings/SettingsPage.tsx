@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
+import { ErrorState } from '@/components/common/ErrorState'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -46,7 +47,7 @@ type PasswordValues = z.infer<typeof passwordSchema>
 
 export function SettingsPage() {
   const { user, updatePassword, signOutEverywhere } = useAuth()
-  const { profile, roles, capabilities } = useSessionContext()
+  const { profile, roles, capabilities, isError, refetch } = useSessionContext()
   const rewards = useMyRewards()
   const { theme, setTheme, palette, setPalette } = useTheme()
   const [saved, setSaved] = useState(false)
@@ -106,6 +107,18 @@ export function SettingsPage() {
       return
     }
     window.location.href = '/sign-in'
+  }
+
+  /*
+   * A failed account load left the form blank, and saving wrote those blanks back
+   * over the real profile.
+   */
+  if (isError) {
+    return (
+      <div className="space-y-6">
+        <ErrorState onRetry={refetch} />
+      </div>
+    )
   }
 
   return (
