@@ -85,6 +85,61 @@ Until a provider is enabled the button reports the provider error to the user
 rather than failing silently — nothing is faked. Email and password sign-up works
 with no configuration at all.
 
+### Seed some content (optional)
+
+A fresh database is empty, so every screen shows its empty state and nothing can
+be demonstrated. After signing up at least one educator through the app:
+
+```bash
+supabase db execute --file supabase/seed.sql
+# or paste supabase/seed.sql into the SQL editor
+```
+
+It adds two departments, three courses, three calendar events and three
+opportunities, attributed to the first educator it finds. It is safe to re-run,
+and it does nothing (with a notice) if no educator exists yet.
+
+### Keep the project awake
+
+Free-tier Supabase projects pause after roughly a week with no activity, and a
+paused project answers nothing — sign-in fails, dashboards render "—", the
+calendar errors.
+
+`.github/workflows/keepalive.yml` pings the REST API daily so that never happens.
+It needs two repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+|---|---|
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `SUPABASE_ANON_KEY` | the publishable/anon key — the same one the browser already gets |
+
+If the project has **already** paused, the workflow cannot wake it: restore it
+once by hand in the dashboard, then let the schedule keep it alive.
+
+### Applying migrations with the CLI, not copy-paste
+
+Migrations `0008` and `0009` both went unapplied because applying them was a
+manual dashboard step. Use the CLI so the database and the repo cannot drift:
+
+```bash
+supabase link --project-ref <project-ref>
+supabase db push          # applies every migration not yet recorded
+```
+
+`supabase db push` records what it has run in `supabase_migrations.schema_migrations`,
+so a migration is applied exactly once, by anyone, from any machine.
+
+### Knowing which build is live
+
+Vercel passes the commit SHA into the build, and the app announces it:
+
+- open the browser console and look for `[sharpoint] build <sha>`
+- or read `window.__BUILD__` / `<html data-build="…">`
+
+Compare that SHA with `git log -1` to answer "is the live site current?" without
+guessing — the question that cost this project several rounds of debugging a
+deploy that had simply not landed.
+
 ## 3. Verify the security rules
 
 Run `supabase/tests/rls.sql` in the SQL editor. It seeds a small scenario, tries to

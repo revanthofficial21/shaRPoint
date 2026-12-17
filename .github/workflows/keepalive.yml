@@ -1,0 +1,63 @@
+name: Supabase keepalive
+
+# Free-tier Supabase projects pause after about a week with no activity, and a
+# paused project answers nothing: sign-in fails, dashboards render "—" and the
+# calendar errors. This pings the REST API daily so the project never goes idle
+# long enough to pause.
+#
+# Requires two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL      e.g. https://yqzeeyxtsbbiawzcoxka.supabase.co
+#   SUPABASE_ANON_KEY the publishable/anon key — safe to use here, it is the same
+#                     key the browser already receives.
+#
+# If the project has already paused, this cannot wake it — restore it once by
+# hand in the Supabase dashboard, then let the schedule keep it alive.
+
+on:
+  schedule:
+    # 03:17 UTC daily — a quiet hour, and off the hour so it does not queue with
+    # everything else that runs at :00.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the secrets are present
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY must be set as repository secrets."
+            exit 1
+          fi
+          echo "Target: $URL"
+
+      - name: Query one row, which counts as activity
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          # A real query against a real table. Row-level security may return an
+          # empty list to an anonymous caller, which is fine — the request itself
+          # is what keeps the project active.
+          status=$(curl -sS -o /tmp/body -w '%{http_code}' --max-time 30 \
+            "${URL%/}/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: ${KEY}" \
+            -H "Authorization: Bearer ${KEY}")
+
+          echo "HTTP ${status}"
+          echo "Body: $(head -c 300 /tmp/body)"
+
+          # 2xx is healthy. 401/403 still proves the project is awake, so they pass.
+          case "$status" in
+            2*|401|403) echo "::notice::Supabase is awake (HTTP ${status})." ;;
+            000|5*)     echo "::error::Supabase did not answer usefully (HTTP ${status})."; exit 1 ;;
+            *)          echo "::warning::Unexpected status ${status}, but the project answered." ;;
+          esac

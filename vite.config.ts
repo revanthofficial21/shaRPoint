@@ -71,6 +71,16 @@ export default defineConfig(() => {
       // Consumed as a fallback in src/lib/env.ts.
       __SUPABASE_URL__: JSON.stringify(url?.value ?? ''),
       __SUPABASE_ANON_KEY__: JSON.stringify(key?.value ?? ''),
+      /*
+       * Which commit is running. Vercel exposes the SHA to the build, so the
+       * deployed bundle can say exactly what it was built from. This project lost
+       * several rounds to "nothing changed" when the deploy simply had not landed
+       * — with this, the live site answers that question itself.
+       */
+      __BUILD_SHA__: JSON.stringify(
+        (process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GITHUB_SHA ?? '').slice(0, 7) || 'dev',
+      ),
+      __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     },
     /*
      * Deliberately no `manualChunks`.
