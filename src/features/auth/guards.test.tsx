@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { RedirectIfAuthenticated, RequireAuth, RequireRole } from './guards'
+import { RedirectIfAuthenticated, RequireAuth, RequireRole, RoleHome } from './guards'
 import type { AppRole } from '@/types/database'
 
 const state = vi.hoisted(() => ({
@@ -10,7 +10,7 @@ const state = vi.hoisted(() => ({
     status: 'active' as string,
     isLoading: false,
     roles: [] as string[],
-    capabilities: { homePath: '/app' },
+    capabilities: { homePath: '/app' } as { homePath: string; isAdmin?: boolean; isTeacher?: boolean },
   },
 }))
 
@@ -144,5 +144,89 @@ describe('RedirectIfAuthenticated', () => {
   it('lets an anonymous visitor see the auth page', () => {
     renderAuthGate()
     expect(screen.getByText('sign in page')).toBeInTheDocument()
+  })
+})
+
+describe('RoleHome', () => {
+  it('sends an admin to the admin dashboard rather than the learner home', () => {
+    state.auth = { user: { id: 'u1' }, loading: false }
+    state.session = {
+      status: 'active',
+      isLoading: false,
+      roles: ['admin'],
+      capabilities: { homePath: '/admin', isAdmin: true },
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/app']}>
+        <Routes>
+          <Route
+            path="/app"
+            element={
+              <RoleHome>
+                <div>learner home</div>
+              </RoleHome>
+            }
+          />
+          <Route path="/admin" element={<div>admin content</div>} />
+          <Route path="/teacher" element={<div>teacher content</div>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('admin content')).toBeInTheDocument()
+    expect(screen.queryByText('learner home')).not.toBeInTheDocument()
+  })
+
+  it('sends an educator to the teacher dashboard', () => {
+    state.auth = { user: { id: 'u2' }, loading: false }
+    state.session = {
+      status: 'active',
+      isLoading: false,
+      roles: ['teacher'],
+      capabilities: { homePath: '/teacher', isTeacher: true },
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/app']}>
+        <Routes>
+          <Route
+            path="/app"
+            element={
+              <RoleHome>
+                <div>learner home</div>
+              </RoleHome>
+            }
+          />
+          <Route path="/admin" element={<div>admin content</div>} />
+          <Route path="/teacher" element={<div>teacher content</div>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('teacher content')).toBeInTheDocument()
+  })
+
+  it('lets a learner through to their home', () => {
+    state.auth = { user: { id: 'u3' }, loading: false }
+    state.session = { status: 'active', isLoading: false, roles: ['student'], capabilities: { homePath: '/app' } }
+
+    render(
+      <MemoryRouter initialEntries={['/app']}>
+        <Routes>
+          <Route
+            path="/app"
+            element={
+              <RoleHome>
+                <div>learner home</div>
+              </RoleHome>
+            }
+          />
+          <Route path="/admin" element={<div>admin content</div>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('learner home')).toBeInTheDocument()
   })
 })

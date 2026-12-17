@@ -41,18 +41,22 @@ export function StatCard({
 }) {
   return (
     <Card className="overflow-hidden transition-colors hover:border-primary/40">
-      <CardContent className="flex items-center gap-3 pt-6">
+      <CardContent className="flex items-center gap-2.5 px-3.5 py-3.5 sm:gap-3 sm:px-6 sm:py-6">
         <span
           className={cn(
-            'ring-hairline grid h-11 w-11 shrink-0 place-items-center rounded-xl',
+            'ring-hairline grid h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-11 sm:w-11',
             TONES[tone],
           )}
         >
-          <Icon className="h-5 w-5" aria-hidden="true" />
+          <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
         </span>
 
         <div className="min-w-0 space-y-0.5">
-          <p className="truncate text-xs font-medium text-muted-foreground">{label}</p>
+          {/* two lines on a phone, one on desktop: truncating a two-word label
+              to "Pending Assign…" reads as broken */}
+          <p className="text-[11px] font-medium leading-tight text-muted-foreground line-clamp-2 sm:truncate sm:text-xs sm:leading-normal">
+            {label}
+          </p>
           {isLoading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
@@ -62,7 +66,7 @@ export function StatCard({
              * courses" is a different claim from "we could not count them".
              * A genuine zero is passed as 0 and still renders as 0.
              */
-            <p className="text-2xl font-bold tabular-nums tracking-tight">
+            <p className="text-lg font-bold tabular-nums tracking-tight sm:text-2xl">
               {value === undefined ? '—' : value}
             </p>
           )}

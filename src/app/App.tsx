@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react'
 
 import { LandingPage } from '@/pages/LandingPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { RedirectIfAuthenticated, RequireAuth, RequireRole } from '@/features/auth/guards'
+import { RedirectIfAuthenticated, RequireAuth, RequireRole, RoleHome } from '@/features/auth/guards'
 import { AppShell } from '@/components/layout/AppShell'
 
 const page = <T extends Record<string, unknown>>(loader: () => Promise<T>, name: keyof T) =>
@@ -137,7 +137,7 @@ export default function App() {
         {/* ── signed in ──────────────────────────────────────────────────── */}
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
-            <Route path="/app" element={<StudentHomePage />} />
+            <Route path="/app" element={<RoleHome><StudentHomePage /></RoleHome>} />
             <Route path="/app/community" element={<CommunityPage />} />
             <Route path="/app/profile" element={<ProfilePage />} />
             <Route path="/app/settings" element={<SettingsPage />} />

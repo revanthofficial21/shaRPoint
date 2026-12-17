@@ -20,11 +20,11 @@ import { useJoinGroup, useMyGroups, useStudyGroups } from '@/features/study-grou
 import { useNotifications } from '@/features/notifications/hooks'
 import { useLeaderboard } from '@/features/leaderboard/hooks'
 import { StatCard } from '@/components/common/StatCard'
+import { SectionCard } from '@/components/common/SectionCard'
 import { WelcomeBanner } from '@/components/common/WelcomeBanner'
 import { ProgressRing } from '@/components/common/ProgressRing'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDate, relativeTime } from '@/lib/utils'
 
@@ -161,7 +161,7 @@ export function StudentHomePage() {
       />
 
       {/* ── statistics ───────────────────────────────────────────────────── */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           label="My Courses"
           value={data?.courseCount}
@@ -193,18 +193,18 @@ export function StudentHomePage() {
       </div>
 
       {/* ── schedule · recommended · progress ────────────────────────────── */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <CalendarClock className="h-4 w-4 text-tile-sky" aria-hidden="true" />
-              Upcoming Assignments
-            </CardTitle>
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <SectionCard
+          title="Upcoming Assignments"
+          icon={CalendarClock}
+          iconClassName="text-tile-sky"
+          action={
             <Button variant="ghost" size="sm" asChild>
               <Link to="/app/assignments">View all</Link>
             </Button>
-          </CardHeader>
-          <CardContent className="space-y-2">
+          }
+          contentClassName="space-y-2"
+        >
             {dashboard.isLoading && <Skeleton className="h-24 w-full" />}
 
             {!dashboard.isLoading && schedule.length === 0 && (
@@ -244,20 +244,19 @@ export function StudentHomePage() {
                 </Link>
               )
             })}
-          </CardContent>
-        </Card>
+          </SectionCard>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-tile-violet" aria-hidden="true" />
-              Recommended for You
-            </CardTitle>
+        <SectionCard
+          title="Recommended for You"
+          icon={Sparkles}
+          iconClassName="text-tile-violet"
+          action={
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/app/groups">View all</Link>
+              <Link to="/app/groups">Browse</Link>
             </Button>
-          </CardHeader>
-          <CardContent className="space-y-2">
+          }
+          contentClassName="space-y-2"
+        >
             {groups.isLoading && <Skeleton className="h-24 w-full" />}
 
             {!groups.isLoading && suggestedGroups.length === 0 && (
@@ -300,15 +299,13 @@ export function StudentHomePage() {
                 </Button>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </SectionCard>
 
-        <Card>
-          <CardHeader className="space-y-0">
-            <CardTitle className="text-base">Your Progress</CardTitle>
-            <CardDescription>Profile, submissions and courses.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <SectionCard
+          title="Your Progress"
+          description="Profile, submissions and courses."
+          contentClassName="space-y-4"
+        >
             <div className="flex justify-center">
               <ProgressRing value={progress} label={`${progress}% overall progress`} />
             </div>
@@ -343,17 +340,12 @@ export function StudentHomePage() {
             <Button variant="outline" className="w-full" asChild>
               <Link to="/app/profile">Edit profile</Link>
             </Button>
-          </CardContent>
-        </Card>
+          </SectionCard>
       </div>
 
       {/* ── quick actions · recent activity ──────────────────────────────── */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader className="space-y-0">
-            <CardTitle className="text-base">Quick Actions</CardTitle>
-          </CardHeader>
-          <CardContent>
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <SectionCard title="Quick Actions" className="lg:col-span-2">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {QUICK_ACTIONS.map((action) => (
                 <Link
@@ -368,14 +360,9 @@ export function StudentHomePage() {
                 </Link>
               ))}
             </div>
-          </CardContent>
-        </Card>
+          </SectionCard>
 
-        <Card>
-          <CardHeader className="space-y-0">
-            <CardTitle className="text-base">Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
+        <SectionCard title="Recent Activity" contentClassName="space-y-3">
             {notifications.isLoading && <Skeleton className="h-20 w-full" />}
 
             {!notifications.isLoading && !notifications.isError && (notifications.data ?? []).length === 0 && (
@@ -401,8 +388,7 @@ export function StudentHomePage() {
                 </Link>
               </Button>
             )}
-          </CardContent>
-        </Card>
+          </SectionCard>
       </div>
     </div>
   )

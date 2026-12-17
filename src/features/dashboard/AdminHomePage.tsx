@@ -159,7 +159,7 @@ export function AdminHomePage() {
       {stats.isError && <ErrorState description="We could not load the platform overview." onRetry={() => stats.refetch()} />}
 
       {/* ── headline counts ──────────────────────────────────────────────── */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {cards.map((card) => (
           <StatCard
             key={card.label}
@@ -173,7 +173,7 @@ export function AdminHomePage() {
       </div>
 
       {/* ── trend + distribution ─────────────────────────────────────────── */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         <Card className="lg:col-span-2">
           <CardHeader className="space-y-0">
             <CardTitle className="text-base">User Registration Trend</CardTitle>

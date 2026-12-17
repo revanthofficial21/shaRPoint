@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { Loader2, ShieldAlert } from 'lucide-react'
 import { useAuth } from '@/features/auth/auth-context'
@@ -94,4 +95,22 @@ export function RedirectIfAuthenticated() {
   if (loading || (user && isLoading)) return <FullPageSpinner />
   if (user) return <Navigate to={capabilities.homePath} replace />
   return <Outlet />
+}
+
+/**
+ * Sends a signed-in user to the dashboard that belongs to their role.
+ *
+ * `/app` is the learner home, but every authenticated user can reach it — and
+ * `SignInPage` navigates with capabilities that are still stale at that instant,
+ * so a teacher or admin was landing on the learner dashboard after signing in.
+ * Resolving the role here fixes both the post-sign-in redirect and a direct visit.
+ */
+export function RoleHome({ children }: { children: ReactNode }) {
+  const { capabilities, isLoading } = useSessionContext()
+
+  if (isLoading) return <FullPageSpinner />
+
+  if (capabilities.isAdmin) return <Navigate to="/admin" replace />
+  if (capabilities.isTeacher) return <Navigate to="/teacher" replace />
+  return <>{children}</>
 }
