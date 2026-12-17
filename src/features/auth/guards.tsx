@@ -59,10 +59,40 @@ export function RequireAuth() {
 }
 
 /** Requires at least one of the given roles. */
+
+/**
+ * Shown when the access check itself failed — the roles query errored, or the
+ * database is unreachable. This must never be confused with "not authorized":
+ * one means the answer is no, the other means there is no answer, and telling an
+ * educator they lack access because Supabase timed out is a lie that sends them
+ * hunting for a permission problem that does not exist.
+ */
+function AccessCheckFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center p-6">
+      <Card className="max-w-md">
+        <CardContent className="pt-6">
+          <ShieldAlert className="mb-3 h-8 w-8 text-amber-600" />
+          <CardTitle>We could not check your access</CardTitle>
+          <CardDescription className="mt-2">
+            Your account is signed in, but the server did not answer when we asked what you are
+            allowed to see. This is a connection or service problem, not a permissions one.
+          </CardDescription>
+          <Button className="mt-4" onClick={onRetry}>
+            Try again
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
 export function RequireRole({ allow }: { allow: AppRole[] }) {
-  const { roles, isLoading } = useSessionContext()
+  const { roles, isLoading, isError, refetch } = useSessionContext()
 
   if (isLoading) return <FullPageSpinner />
+  // an unanswered check is not a denial
+  if (isError) return <AccessCheckFailed onRetry={refetch} />
   const permitted = roles.some((role) => allow.includes(role))
 
   if (!permitted) {
@@ -106,9 +136,10 @@ export function RedirectIfAuthenticated() {
  * Resolving the role here fixes both the post-sign-in redirect and a direct visit.
  */
 export function RoleHome({ children }: { children: ReactNode }) {
-  const { capabilities, isLoading } = useSessionContext()
+  const { capabilities, isLoading, isError, refetch } = useSessionContext()
 
   if (isLoading) return <FullPageSpinner />
+  if (isError) return <AccessCheckFailed onRetry={refetch} />
 
   if (capabilities.isAdmin) return <Navigate to="/admin" replace />
   if (capabilities.isTeacher) return <Navigate to="/teacher" replace />

@@ -230,3 +230,86 @@ describe('RoleHome', () => {
     expect(screen.getByText('learner home')).toBeInTheDocument()
   })
 })
+
+describe('a failed access check is not a denial', () => {
+  it('tells an educator the check failed, rather than that they lack access', () => {
+    state.auth = { user: { id: 't1' }, loading: false }
+    state.session = {
+      status: 'active',
+      isLoading: false,
+      roles: [],
+      capabilities: { homePath: '/teacher' },
+      // the roles query errored — Supabase paused, network down, RLS misconfigured
+      isError: true,
+      refetch: () => {},
+    } as never
+
+    render(
+      <MemoryRouter initialEntries={['/teacher']}>
+        <Routes>
+          <Route element={<RequireRole allow={['teacher', 'admin', 'owner']} />}>
+            <Route path="/teacher" element={<div>teacher dashboard</div>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('We could not check your access')).toBeInTheDocument()
+    expect(screen.queryByText('Not authorized')).not.toBeInTheDocument()
+    expect(screen.queryByText('teacher dashboard')).not.toBeInTheDocument()
+  })
+
+  it('still says "not authorized" when the check succeeded and the role is absent', () => {
+    state.auth = { user: { id: 's1' }, loading: false }
+    state.session = {
+      status: 'active',
+      isLoading: false,
+      roles: ['student'],
+      capabilities: { homePath: '/app' },
+      isError: false,
+      refetch: () => {},
+    } as never
+
+    render(
+      <MemoryRouter initialEntries={['/teacher']}>
+        <Routes>
+          <Route element={<RequireRole allow={['teacher', 'admin', 'owner']} />}>
+            <Route path="/teacher" element={<div>teacher dashboard</div>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('Not authorized')).toBeInTheDocument()
+  })
+
+  it('does not drop an educator onto the learner dashboard when the check fails', () => {
+    state.auth = { user: { id: 't2' }, loading: false }
+    state.session = {
+      status: 'active',
+      isLoading: false,
+      roles: [],
+      capabilities: { homePath: '/app' },
+      isError: true,
+      refetch: () => {},
+    } as never
+
+    render(
+      <MemoryRouter initialEntries={['/app']}>
+        <Routes>
+          <Route
+            path="/app"
+            element={
+              <RoleHome>
+                <div>learner home</div>
+              </RoleHome>
+            }
+          />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(screen.queryByText('learner home')).not.toBeInTheDocument()
+    expect(screen.getByText('We could not check your access')).toBeInTheDocument()
+  })
+})
