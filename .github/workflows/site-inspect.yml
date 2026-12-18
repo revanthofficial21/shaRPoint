@@ -39,7 +39,7 @@ jobs:
             printf '%-10s HTTP %-4s build=%s\n' "$path" "$code" "${build:-<none>}"
           done
 
-      - name: Render the landing page in a real browser
+      - name: Render each page in a real browser
         run: |
           npm i puppeteer@23 --no-save --silent
           # the script must sit where node_modules is, or the import cannot resolve
@@ -48,12 +48,27 @@ jobs:
           const browser = await puppeteer.launch({ args: ['--no-sandbox'] })
           const page = await browser.newPage()
           await page.setViewport({ width: 1440, height: 900 })
-          await page.goto('https://sharpoint.vercel.app/', { waitUntil: 'networkidle2', timeout: 60000 })
-          // the stats arrive from Supabase after first paint
-          await new Promise((r) => setTimeout(r, 4000))
-          const text = await page.evaluate(() => document.body.innerText)
-          console.log('----- rendered text -----')
-          console.log(text.slice(0, 2000))
+
+          for (const path of ['/', '/sign-in', '/sign-up']) {
+            await page.goto('https://sharpoint.vercel.app' + path, {
+              waitUntil: 'networkidle2',
+              timeout: 60000,
+            })
+            // data arrives from Supabase after first paint
+            await new Promise((r) => setTimeout(r, 4000))
+            const text = await page.evaluate(() => document.body.innerText)
+            const fields = await page.evaluate(() =>
+              Array.from(document.querySelectorAll('input')).map((i) => i.id || i.type),
+            )
+            const buttons = await page.evaluate(() =>
+              Array.from(document.querySelectorAll('button')).map((b) => b.innerText.trim()).filter(Boolean),
+            )
+            console.log('----- ' + path + ' -----')
+            console.log(text.slice(0, 1200))
+            console.log('inputs: ' + JSON.stringify(fields))
+            console.log('buttons: ' + JSON.stringify(buttons.slice(0, 8)))
+          }
+
           await browser.close()
           JS
           node render.mjs
