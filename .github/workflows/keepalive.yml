@@ -29,17 +29,24 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check the secrets are present
+        id: guard
         env:
           URL: ${{ secrets.SUPABASE_URL }}
           KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
+          # Warn and skip rather than fail: a missing secret is a configuration
+          # task for the owner, and a red build on every push trains people to
+          # ignore the signal.
           if [ -z "$URL" ] || [ -z "$KEY" ]; then
-            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY must be set as repository secrets."
-            exit 1
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SUPABASE_URL and SUPABASE_ANON_KEY are not set, so the keepalive did not run. Add them under Settings → Secrets and variables → Actions."
+          else
+            echo "have=true" >> "$GITHUB_OUTPUT"
+            echo "Target: $URL"
           fi
-          echo "Target: $URL"
 
       - name: Query one row, which counts as activity
+        if: steps.guard.outputs.have == 'true'
         env:
           URL: ${{ secrets.SUPABASE_URL }}
           KEY: ${{ secrets.SUPABASE_ANON_KEY }}

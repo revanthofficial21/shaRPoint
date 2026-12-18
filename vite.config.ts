@@ -35,6 +35,25 @@ function pick(names: string[]) {
   return null
 }
 
+/**
+ * Stamps the built HTML with the commit SHA.
+ *
+ * The runtime stamp in `src/lib/build-info.ts` needs JavaScript to run, so a
+ * plain `curl` cannot see it — and a stale deploy is exactly what a plain curl
+ * needs to detect. This writes the SHA into the HTML itself.
+ */
+function buildStamp(): Plugin {
+  // cast: this vite version's Plugin type does not surface the index.html hook
+  return {
+    name: 'build-stamp',
+    transformIndexHtml(html: string) {
+      const sha =
+        (process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GITHUB_SHA ?? '').slice(0, 7) || 'dev'
+      return html.replace('</head>', `    <meta name="build" content="${sha}" />\n  </head>`)
+    },
+  } as unknown as Plugin
+}
+
 export default defineConfig(() => {
   const url = pick(URL_SOURCES)
   const key = pick(KEY_SOURCES)
@@ -51,7 +70,7 @@ export default defineConfig(() => {
   }
 
   return {
-    plugins: [react()],
+    plugins: [react(), buildStamp()],
     /*
      * The preview entry is opt-in: `PREVIEW=1 npm run build` emits
      * preview.html, a harness that renders the authenticated shell with a fake
