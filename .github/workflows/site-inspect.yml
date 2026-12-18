@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -40,7 +42,8 @@ jobs:
       - name: Render the landing page in a real browser
         run: |
           npm i puppeteer@23 --no-save --silent
-          cat > /tmp/render.mjs <<'JS'
+          # the script must sit where node_modules is, or the import cannot resolve
+          cat > render.mjs <<'JS'
           import puppeteer from 'puppeteer'
           const browser = await puppeteer.launch({ args: ['--no-sandbox'] })
           const page = await browser.newPage()
@@ -53,4 +56,4 @@ jobs:
           console.log(text.slice(0, 2000))
           await browser.close()
           JS
-          node /tmp/render.mjs
+          node render.mjs
