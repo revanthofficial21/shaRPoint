@@ -7,6 +7,8 @@ name: Site inspect
 # serving right now.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
