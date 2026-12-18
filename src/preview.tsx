@@ -18,6 +18,16 @@ import { OpportunitiesPage } from '@/features/opportunities/OpportunitiesPage'
 import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 import { EventsPage } from '@/features/events/EventsPage'
 import { LandingPage } from '@/pages/LandingPage'
+import { AssignmentsPage } from '@/features/assignments/AssignmentsPage'
+import { CoursesPage } from '@/features/courses/CoursesPage'
+import { StudyGroupsPage } from '@/features/study-groups/StudyGroupsPage'
+import { LeaderboardPage } from '@/features/leaderboard/LeaderboardPage'
+import { StudentsPage } from '@/features/teacher/StudentsPage'
+import { CoursesManagePage } from '@/features/teacher/CoursesManagePage'
+import { SubmissionsPage } from '@/features/teacher/SubmissionsPage'
+import { AnalyticsPage } from '@/features/teacher/AnalyticsPage'
+import { RolesPage } from '@/features/admin/RolesPage'
+
 
 const ok = async () => ({ error: null })
 const role = new URLSearchParams(location.search).get('as') ?? 'student'
@@ -98,6 +108,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="/app/opportunities" element={<OpportunitiesPage />} />
             <Route path="/app/notifications" element={<NotificationsPage />} />
             <Route path="/app/events" element={<EventsPage />} />
+            <Route path="/app/assignments" element={<AssignmentsPage />} />
+            <Route path="/app/courses" element={<CoursesPage />} />
+            <Route path="/app/groups" element={<StudyGroupsPage />} />
+            <Route path="/app/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/teacher/students" element={<StudentsPage />} />
+            <Route path="/teacher/courses" element={<CoursesManagePage />} />
+            <Route path="/teacher/submissions" element={<SubmissionsPage />} />
+            <Route path="/teacher/analytics" element={<AnalyticsPage />} />
+            <Route path="/admin/roles" element={<RolesPage />} />
             </Route>
           </Routes>
         </MemoryRouter>
