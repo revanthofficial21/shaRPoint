@@ -1,0 +1,34 @@
+name: Site inspect
+
+# A read-only health check of the deployed site, run on demand.
+#
+# The sandbox cannot reach vercel.app and third-party fetchers return cached
+# copies, so this is the only reliable way to see what the live site is actually
+# serving right now.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch each route
+        env:
+          SITE: https://sharpoint.vercel.app
+          SHA: ${{ github.sha }}
+        run: |
+          echo "expecting build: ${SHA:0:7}"
+          echo
+          for path in / /sign-in /sign-up /app /teacher; do
+            code=$(curl -sS -o /tmp/p.html -w '%{http_code}' --max-time 30 "${SITE}${path}?cb=${RANDOM}")
+            build=$(grep -o 'name="build" content="[^"]*"' /tmp/p.html | head -1 | sed 's/.*content="//; s/"$//')
+            bundle=$(grep -o '/assets/index-[A-Za-z0-9_-]*\.js' /tmp/p.html | head -1)
+            title=$(grep -o '<title>[^<]*</title>' /tmp/p.html | head -1 | sed 's/<[^>]*>//g')
+            printf '%-10s HTTP %-4s build=%-10s title=%s\n' "$path" "$code" "${build:-<none>}" "${title:-<none>}"
+            printf '           bundle=%s\n' "${bundle:-<none>}"
+          done
